@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo">
+
+    <LinearLayout
+        android:id="@+id/contenidoPantalla"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <include layout="@layout/encabezado" />
+
+        <!-- Panel de filtros (visible solo en Centros por Distrito sin GPS) -->
+        <LinearLayout
+            android:id="@+id/panelFiltrosDistrito"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="8dp"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/TextoCuerpo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/selecciona_distrito"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/spinnerDistritos"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/fondo_fila"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp" />
+
+            <CheckBox
+                android:id="@+id/checkSolo24Horas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/solo_24_horas"
+                android:textColor="@color/texto" />
+        </LinearLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false">
+
+            <LinearLayout
+                android:id="@+id/contenedorTarjetas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="18dp" />
+        </ScrollView>
+
+        <include layout="@layout/pie_navegacion" />
+    </LinearLayout>
+
+    <include layout="@layout/vista_discreta" />
+</FrameLayout>

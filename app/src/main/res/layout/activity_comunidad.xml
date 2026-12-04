@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo">
+
+    <LinearLayout
+        android:id="@+id/contenidoPantalla"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <include layout="@layout/encabezado" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    style="@style/TextoTitulo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/titulo_guia_comunidad" />
+
+                <TextView
+                    style="@style/TextoCuerpo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="16dp"
+                    android:text="@string/subtitulo_guia_comunidad" />
+
+                <!-- TARJETA DESTACADA: LÍNEA 100 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/fondo_emergencia"
+                    android:elevation="2dp"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        style="@style/TextoTitulo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/linea_100_titulo"
+                        android:textSize="18sp" />
+
+                    <TextView
+                        style="@style/TextoCuerpo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/linea_100_desc"
+                        android:textColor="@color/texto" />
+
+                    <Button
+                        android:id="@+id/botonLlamarLinea100"
+                        style="@style/BotonWillaricuy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/fondo_cta_emergencia"
+                        android:backgroundTint="@null"
+                        android:text="@string/btn_llamar_100" />
+                </LinearLayout>
+
+                <!-- TARJETA CHAT SIMULADO -->
+                <LinearLayout
+                    android:id="@+id/cardChatSimulado"
+                    style="@style/FilaConfiguracion"
+                    android:background="@drawable/fondo_comunidad">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/nunito_extrabold"
+                            android:text="@string/opcion_chat"
+                            android:textColor="@color/texto"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            style="@style/TextoCuerpo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/opcion_chat_desc"
+                            android:textColor="@color/texto" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- OPCIONES DE ORIENTACIÓN -->
+                <LinearLayout
+                    android:id="@+id/cardInformacion"
+                    style="@style/FilaConfiguracion">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_bold"
+                            android:text="@string/opcion_info"
+                            android:textColor="@color/texto"
+                            android:textSize="15sp" />
+                        <TextView
+                            style="@style/TextoCuerpo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/opcion_info_desc" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/cardGuiaDenuncia"
+                    style="@style/FilaConfiguracion">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_bold"
+                            android:text="@string/opcion_denuncia"
+                            android:textColor="@color/texto"
+                            android:textSize="15sp" />
+                        <TextView
+                            style="@style/TextoCuerpo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/opcion_denuncia_desc" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/cardFaq"
+                    style="@style/FilaConfiguracion">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_bold"
+                            android:text="@string/opcion_faq"
+                            android:textColor="@color/texto"
+                            android:textSize="15sp" />
+                        <TextView
+                            style="@style/TextoCuerpo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/opcion_faq_desc" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/cardDirectorio"
+                    style="@style/FilaConfiguracion">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_bold"
+                            android:text="@string/opcion_directorio"
+                            android:textColor="@color/texto"
+                            android:textSize="15sp" />
+                        <TextView
+                            style="@style/TextoCuerpo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/opcion_directorio_desc" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/cardCentrosDistrito"
+                    style="@style/FilaConfiguracion">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_bold"
+                            android:text="@string/opcion_centros"
+                            android:textColor="@color/texto"
+                            android:textSize="15sp" />
+                        <TextView
+                            style="@style/TextoCuerpo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/opcion_centros_desc" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- REDIRECCIÓN EXTERNA -->
+                <LinearLayout
+                    android:id="@+id/cardRedireccionExterna"
+                    style="@style/FilaConfiguracion">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_bold"
+                            android:text="@string/opcion_externa"
+                            android:textColor="@color/turquesa_oscuro"
+                            android:textSize="15sp" />
+                        <TextView
+                            style="@style/TextoCuerpo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/opcion_externa_desc" />
+                    </LinearLayout>
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <include layout="@layout/pie_navegacion" />
+    </LinearLayout>
+
+    <include layout="@layout/vista_discreta" />
+</FrameLayout>

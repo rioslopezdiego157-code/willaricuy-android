@@ -51,4 +51,29 @@
     </string-array>
     <string name="emoji_emergencia">🚨</string>
     <string name="emoji_comunidad">🫂</string>
+
+    <!-- Módulo Guía y Comunidad / Orientación -->
+    <string name="titulo_guia_comunidad">Guía y orientación</string>
+    <string name="subtitulo_guia_comunidad">Información confidencial, líneas gratuitas y centros de ayuda cercanos.</string>
+    <string name="linea_100_titulo">Línea 100 • Atención 24/7</string>
+    <string name="linea_100_desc">Orientación telefónica gratuita y confidencial del MIMP en español, quechua y aimara.</string>
+    <string name="btn_llamar_100">Llamar gratis a la Línea 100</string>
+    <string name="opcion_chat">Chat de orientación simulado</string>
+    <string name="opcion_chat_desc">Asistente rápido y privado para resolver dudas paso a paso.</string>
+    <string name="opcion_info">Información sobre violencia</string>
+    <string name="opcion_info_desc">Conoce tus derechos y los tipos de violencia reconocidos por ley.</string>
+    <string name="opcion_denuncia">Guía de denuncia</string>
+    <string name="opcion_denuncia_desc">Pasos claros para denunciar sin necesidad de abogado ni DNI físico.</string>
+    <string name="opcion_faq">Preguntas frecuentes</string>
+    <string name="opcion_faq_desc">Respuestas rápidas sobre gratuidad, horarios y medidas de protección.</string>
+    <string name="opcion_directorio">Directorio profesional</string>
+    <string name="opcion_directorio_desc">Contacto directo con abogados, psicólogos y trabajadores sociales.</string>
+    <string name="opcion_centros">Centros por distrito (sin GPS)</string>
+    <string name="opcion_centros_desc">Listado y referencias de ubicación de CEM y comisarías sin activar GPS.</string>
+    <string name="opcion_externa">Canales oficiales externos</string>
+    <string name="opcion_externa_desc">Acceso directo al Chat 100 web, portal MIMP y Policía Nacional.</string>
+    <string name="selecciona_distrito">Filtrar por distrito:</string>
+    <string name="solo_24_horas">Mostrar solo atención 24 horas</string>
+    <string name="hint_chat">Escribe tu consulta o un número (1-4)...</string>
+    <string name="enviar">Enviar</string>
 </resources>
