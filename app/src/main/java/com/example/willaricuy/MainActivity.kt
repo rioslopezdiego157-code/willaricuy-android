@@ -25,7 +25,9 @@ class MainActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.botonInicio).setTextColor(ContextCompat.getColor(this, R.color.turquesa_oscuro))
         // Los dos accesos quedan como prueba hasta desarrollar sus pantallas.
         val abrirEmergencia = View.OnClickListener { mostrarPrueba() }
-        val abrirComunidad = View.OnClickListener { mostrarPrueba() }
+        val abrirComunidad = View.OnClickListener { 
+            startActivity(Intent(this, ComunidadActivity::class.java))
+        }
         findViewById<View>(R.id.tarjetaEmergencia).setOnClickListener(abrirEmergencia)
         findViewById<Button>(R.id.botonEmergencia).setOnClickListener(abrirEmergencia)
         findViewById<View>(R.id.tarjetaComunidad).setOnClickListener(abrirComunidad)
