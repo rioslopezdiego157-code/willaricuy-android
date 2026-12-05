@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bottom Sheet de alta/edición: ingreso manual + botón "Elegir de mi agenda" (PickContact). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/fondo_dialogo"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="18dp"
+        android:background="@drawable/fondo_icono" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/textoTituloFormulario"
+            style="@style/TextoTitulo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/nuevo_contacto"
+            android:textSize="18sp" />
+
+        <ImageButton
+            android:id="@+id/botonCerrarFormulario"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cerrar"
+            android:src="@drawable/ic_cerrar" />
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/campoNombreContacto"
+        style="@style/CampoFormularioEmergencia"
+        android:layout_marginTop="16dp"
+        android:hint="@string/hint_nombre_contacto"
+        android:inputType="textPersonName|textCapWords"
+        android:maxLength="40" />
+
+    <EditText
+        android:id="@+id/campoTelefonoContacto"
+        style="@style/CampoFormularioEmergencia"
+        android:hint="@string/hint_telefono_contacto"
+        android:inputType="phone"
+        android:maxLength="15" />
+
+    <TextView
+        android:id="@+id/textoErrorFormulario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textColor="@color/coral_oscuro"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/botonElegirAgenda"
+        style="@style/BotonWillaricuy"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/fondo_boton_detener"
+        android:backgroundTint="@null"
+        android:drawableStart="@drawable/ic_contactos"
+        android:drawablePadding="8dp"
+        android:text="@string/elegir_de_agenda"
+        android:textColor="@color/turquesa_oscuro" />
+
+    <Button
+        android:id="@+id/botonGuardarContacto"
+        style="@style/BotonWillaricuy"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/fondo_turquesa"
+        android:backgroundTint="@null"
+        android:text="@string/guardar"
+        android:textColor="@color/blanco" />
+</LinearLayout>

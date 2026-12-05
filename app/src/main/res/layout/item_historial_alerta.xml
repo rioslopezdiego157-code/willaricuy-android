@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tarjeta redondeada de una Alerta en el historial local. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:background="@drawable/fondo_fila" android:elevation="2dp" android:padding="16dp" android:orientation="vertical">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <View android:id="@+id/puntoTipoAlerta" android:layout_width="10dp" android:layout_height="10dp" android:background="@drawable/fondo_circulo_coral" android:layout_marginEnd="10dp"/>
+        <TextView android:id="@+id/textoTipoAlerta" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:fontFamily="@font/inter_bold" android:textColor="@color/texto" android:textSize="15sp" android:text="@string/tipo_alerta_emergencia"/>
+        <TextView android:id="@+id/textoEstadoAlerta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/fondo_pastilla_estado" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:textColor="@color/turquesa_oscuro" android:textSize="11sp" android:text="@string/estado_activa"/>
+    </LinearLayout>
+
+    <TextView android:id="@+id/textoFechaAlerta" style="@style/TextoCuerpoChico" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="05 dic. 2026 · 19:27"/>
+
+    <TextView android:id="@+id/textoDestinatariosAlerta" style="@style/TextoCuerpoChico" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="2 contacto(s) notificado(s)"/>
+</LinearLayout>
