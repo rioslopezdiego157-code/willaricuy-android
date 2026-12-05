@@ -99,7 +99,13 @@
 
     <!-- Llamada -->
     <string name="segura">Segura</string>
-    <string name="llamando">Llamando…</string>
+    <string name="llamando">Respaldo de llamada activo</string>
+    <string name="alerta_finalizada_estado">Alerta finalizada</string>
+    <string name="confirmar_finalizar_titulo">¿Finalizar la alerta activa?</string>
+    <string name="confirmar_finalizar_mensaje">Se detendrá el respaldo de esta alerta en curso.</string>
+    <string name="si_finalizar">Sí, finalizar</string>
+    <string name="seguir_aqui">Seguir aquí</string>
+    <string name="volver_a_contactar">Volver a contactar</string>
     <string name="servicios_emergencia_titulo">Servicios de Emergencia</string>
     <string name="servicios_emergencia_subtitulo">Línea de emergencia · Willaricuy</string>
     <string name="ubicacion_compartida_nota">Tu ubicación también está siendo compartida con tus contactos de confianza.</string>
@@ -147,7 +153,7 @@
     <string name="ubicacion_detenida_titulo">Ubicación detenida</string>
     <string name="compartir_nuevamente">Compartir ubicación nuevamente</string>
     <string name="ubicacion_detenida_aviso">Has detenido el envío de tu ubicación. Tus contactos ya no reciben actualizaciones.</string>
-
+    <string name="estado_cancelado_envio">Cancelado</string>
     <!-- Historial -->
     <string name="titulo_historial">Historial de alertas</string>
     <string name="historial_vacio">Todavía no registraste alertas de emergencia.</string>

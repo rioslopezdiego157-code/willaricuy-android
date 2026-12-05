@@ -23,7 +23,7 @@
                     <TextView android:id="@+id/textoInicialAvatar" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:fontFamily="@font/nunito_extrabold" android:textColor="@color/blanco" android:textSize="34sp" android:visibility="gone"/>
                 </FrameLayout>
 
-                <TextView android:id="@+id/textoLlamando" style="@style/TextoCuerpo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/llamando"/>
+                <TextView android:id="@+id/textoEstadoLlamada" style="@style/TextoCuerpo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/llamando"/>
 
                 <TextView android:id="@+id/textoNombreLlamada" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:fontFamily="@font/nunito_extrabold" android:textColor="@color/texto" android:textSize="@dimen/emg_texto_titulo_llamada" android:text="@string/servicios_emergencia_titulo"/>
 
@@ -73,7 +73,7 @@
 
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical" android:paddingBottom="26dp" android:paddingTop="10dp">
             <ImageButton android:id="@+id/botonColgar" android:layout_width="@dimen/emg_boton_colgar" android:layout_height="@dimen/emg_boton_colgar" android:background="@drawable/fondo_colgar" android:src="@drawable/ic_colgar" android:scaleType="center" android:elevation="3dp" android:contentDescription="@string/finalizar_alerta_salir"/>
-            <TextView style="@style/TextoCuerpoChico" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/finalizar_alerta_salir"/>
+            <TextView android:id="@+id/textoBotonColgar" style="@style/TextoCuerpoChico" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/finalizar_alerta_salir"/>
         </LinearLayout>
     </LinearLayout>
 
