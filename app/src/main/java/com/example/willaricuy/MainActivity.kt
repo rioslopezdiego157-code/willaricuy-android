@@ -23,8 +23,10 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, ConfiguracionActivity::class.java))
         }
         findViewById<TextView>(R.id.botonInicio).setTextColor(ContextCompat.getColor(this, R.color.turquesa_oscuro))
-        // Los dos accesos quedan como prueba hasta desarrollar sus pantallas.
-        val abrirEmergencia = View.OnClickListener { mostrarPrueba() }
+        // Emergencia ya tiene su módulo propio; Comunidad sigue con su Activity.
+        val abrirEmergencia = View.OnClickListener {
+            startActivity(Intent(this, EmergenciaMenuActivity::class.java))
+        }
         val abrirComunidad = View.OnClickListener { 
             startActivity(Intent(this, ComunidadActivity::class.java))
         }

@@ -1,5 +1,6 @@
 package com.example.willaricuy
 
+import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.View
@@ -31,9 +32,11 @@ class ConfiguracionActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.botonInicio).setOnClickListener { finish() }
         findViewById<TextView>(R.id.botonInicio).setTextColor(ContextCompat.getColor(this, R.color.texto_secundario))
         findViewById<TextView>(R.id.botonPerfil).setTextColor(ContextCompat.getColor(this, R.color.turquesa_oscuro))
+        findViewById<View>(R.id.filaContactos).setOnClickListener {
+            startActivity(Intent(this, ContactosEmergenciaActivity::class.java))
+        }
         // Estas opciones todavía no tienen su módulo; solo muestran Prueba.
         findViewById<Button>(R.id.botonRegistro).setOnClickListener { mostrarPrueba() }
-        findViewById<View>(R.id.filaContactos).setOnClickListener { mostrarPrueba() }
         findViewById<View>(R.id.filaPrivacidad).setOnClickListener { mostrarPrivacidad() }
         findViewById<View>(R.id.filaNotificaciones).setOnClickListener { mostrarNotificaciones() }
         findViewById<View>(R.id.filaIdioma).setOnClickListener { mostrarIdiomas() }
