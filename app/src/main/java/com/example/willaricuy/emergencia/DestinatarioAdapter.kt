@@ -11,10 +11,16 @@ import com.example.willaricuy.R
 class DestinatarioAdapter : RecyclerView.Adapter<DestinatarioAdapter.DestinatarioViewHolder>() {
 
     private val destinatarios = mutableListOf<DestinatarioAlerta>()
+    private var comparticionDetenida = false
 
     fun actualizar(nuevaLista: List<DestinatarioAlerta>) {
         destinatarios.clear()
         destinatarios.addAll(nuevaLista)
+        notifyDataSetChanged()
+    }
+
+    fun marcarDetenida(detenida: Boolean) {
+        comparticionDetenida = detenida
         notifyDataSetChanged()
     }
 
@@ -25,7 +31,7 @@ class DestinatarioAdapter : RecyclerView.Adapter<DestinatarioAdapter.Destinatari
     }
 
     override fun onBindViewHolder(holder: DestinatarioViewHolder, posicion: Int) {
-        holder.render(destinatarios[posicion]) {}
+        holder.render(destinatarios[posicion], comparticionDetenida) {}
     }
 
     override fun getItemCount(): Int = destinatarios.size
@@ -35,10 +41,18 @@ class DestinatarioAdapter : RecyclerView.Adapter<DestinatarioAdapter.Destinatari
         private val textoNombre: TextView = vista.findViewById(R.id.textoNombreDestinatario)
         private val textoEstado: TextView = vista.findViewById(R.id.textoEstadoDestinatario)
 
-        fun render(destinatario: DestinatarioAlerta, onAction: (DestinatarioAlerta) -> Unit) {
+        fun render(
+            destinatario: DestinatarioAlerta,
+            detenida: Boolean,
+            onAction: (DestinatarioAlerta) -> Unit
+        ) {
             textoInicial.text = destinatario.iniciales.take(1)
             textoNombre.text = destinatario.nombre
-            textoEstado.text = textoSegunEstado(destinatario.estadoEnvio)
+            textoEstado.text = if (detenida && destinatario.estadoEnvio != EstadoEnvio.CONFIRMADO) {
+                itemView.context.getString(R.string.estado_cancelado_envio)
+            } else {
+                textoSegunEstado(destinatario.estadoEnvio)
+            }
         }
 
         private fun textoSegunEstado(estado: EstadoEnvio): String = when (estado) {

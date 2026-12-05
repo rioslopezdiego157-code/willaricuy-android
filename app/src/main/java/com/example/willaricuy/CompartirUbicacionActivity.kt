@@ -1,6 +1,7 @@
 package com.example.willaricuy
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Handler
@@ -36,10 +37,10 @@ class CompartirUbicacionActivity : AppCompatActivity(), UbicacionListener {
     private lateinit var ubicacionHelper: UbicacionHelper
     private lateinit var listaDestinatarios: RecyclerView
     private lateinit var adapter: DestinatarioAdapter
-    private lateinit var alertaActual: Alerta
+    private var alertaActual: Alerta? = null
     private var segundosTranscurridos = 0
 
-    private var comparticionActiva = true
+    private var comparticionActiva = false
     private val manejadorCronometro = Handler(Looper.getMainLooper())
 
     private val tareaCronometro = object : Runnable {
@@ -76,9 +77,6 @@ class CompartirUbicacionActivity : AppCompatActivity(), UbicacionListener {
         listaDestinatarios = findViewById(R.id.listaDestinatarios)
         findViewById<TextView>(R.id.tituloEncabezado).setText(R.string.titulo_compartir_ubicacion)
         findViewById<View>(R.id.botonVolver).visibility = View.VISIBLE
-        crearOReusarAlerta()
-        manejadorCronometro.post(tareaCronometro)
-        solicitarUbicacion()
     }
 
     private fun initListeners() {
@@ -90,9 +88,53 @@ class CompartirUbicacionActivity : AppCompatActivity(), UbicacionListener {
         adapter = DestinatarioAdapter()
         listaDestinatarios.layoutManager = LinearLayoutManager(this)
         listaDestinatarios.adapter = adapter
+        iniciarComparticion()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (!comparticionActiva && alertaActual == null && contactoRepository.obtenerTodos().isNotEmpty()) {
+            iniciarComparticion()
+        }
+    }
+
+    private fun iniciarComparticion() {
         val contactos = contactoRepository.obtenerTodos()
-        findViewById<View>(R.id.textoSinContactos).visibility = if (contactos.isEmpty()) View.VISIBLE else View.GONE
-        adapter.actualizar(alertaActual.destinatarios)
+        val textoSinContactos = findViewById<View>(R.id.textoSinContactos)
+        val boton = findViewById<Button>(R.id.botonDetenerComparticion)
+        val textoVivo = findViewById<TextView>(R.id.textoEstadoVivo)
+        val textoVigencia = findViewById<TextView>(R.id.textoVigenciaUbicacion)
+
+        if (contactos.isEmpty()) {
+            comparticionActiva = false
+            alertaActual = null
+            textoSinContactos.visibility = View.VISIBLE
+            listaDestinatarios.visibility = View.GONE
+            findViewById<View>(R.id.textoEstadoGps).visibility = View.GONE
+            textoVivo.setText(R.string.ubicacion_detenida_titulo)
+            textoVivo.setTextColor(ContextCompat.getColor(this, R.color.texto_secundario))
+            textoVigencia.setText(R.string.sin_contactos_para_compartir)
+            boton.setText(R.string.agregar_contacto_btn)
+            adapter.marcarDetenida(false)
+            adapter.actualizar(emptyList())
+            return
+        }
+
+        comparticionActiva = true
+        segundosTranscurridos = 0
+        textoSinContactos.visibility = View.GONE
+        listaDestinatarios.visibility = View.VISIBLE
+        crearOReusarAlerta()
+        adapter.marcarDetenida(false)
+        adapter.actualizar(alertaActual?.destinatarios.orEmpty())
+
+        textoVivo.setText(R.string.en_vivo)
+        textoVivo.setTextColor(ContextCompat.getColor(this, R.color.coral_oscuro))
+        textoVigencia.setText(R.string.vigencia_ubicacion)
+        boton.setText(R.string.detener_comparticion)
+        manejadorCronometro.removeCallbacks(tareaCronometro)
+        manejadorCronometro.post(tareaCronometro)
+        solicitarUbicacion()
     }
 
     private fun crearOReusarAlerta() {
@@ -118,9 +160,11 @@ class CompartirUbicacionActivity : AppCompatActivity(), UbicacionListener {
     }
 
     override fun alRecibirPosicion(posicion: PosicionUbicacion) {
+        if (!comparticionActiva) return
+        val alerta = alertaActual ?: return
         findViewById<View>(R.id.textoEstadoGps).visibility = View.GONE
-        alertaRepository.enviarPosicion(alertaActual, posicion)
-        adapter.actualizar(alertaRepository.actualizarEstadosEnvio(alertaActual))
+        alertaRepository.enviarPosicion(alerta, posicion)
+        adapter.actualizar(alertaRepository.actualizarEstadosEnvio(alerta))
     }
 
     override fun alFallar(motivo: MotivoFalloUbicacion) {
@@ -138,13 +182,19 @@ class CompartirUbicacionActivity : AppCompatActivity(), UbicacionListener {
     }
 
     private fun detenerComparticion() {
+        if (contactoRepository.obtenerTodos().isEmpty()) {
+            startActivity(Intent(this, ContactosEmergenciaActivity::class.java))
+            return
+        }
+
         val boton = findViewById<Button>(R.id.botonDetenerComparticion)
         val textoVivo = findViewById<TextView>(R.id.textoEstadoVivo)
         val textoVigencia = findViewById<TextView>(R.id.textoVigenciaUbicacion)
 
         if (comparticionActiva) {
             comparticionActiva = false
-            alertaRepository.terminar(alertaActual, EstadoAlerta.CANCELADA)
+            alertaActual?.let { alertaRepository.terminar(it, EstadoAlerta.CANCELADA) }
+            adapter.marcarDetenida(true)
             ubicacionHelper.detener()
             manejadorCronometro.removeCallbacks(tareaCronometro)
 
@@ -153,17 +203,7 @@ class CompartirUbicacionActivity : AppCompatActivity(), UbicacionListener {
             textoVigencia.setText(R.string.ubicacion_detenida_aviso)
             boton.setText(R.string.compartir_nuevamente)
         } else {
-            comparticionActiva = true
-            segundosTranscurridos = 0
-            crearOReusarAlerta()
-            adapter.actualizar(alertaActual.destinatarios)
-
-            textoVivo.setText(R.string.en_vivo)
-            textoVivo.setTextColor(ContextCompat.getColor(this, R.color.coral_oscuro))
-            textoVigencia.setText(R.string.vigencia_ubicacion)
-            boton.setText(R.string.detener_comparticion)
-            manejadorCronometro.post(tareaCronometro)
-            solicitarUbicacion()
+            iniciarComparticion()
         }
     }
 
