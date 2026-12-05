@@ -81,6 +81,7 @@ class EmergenciaMenuActivity : AppCompatActivity() {
         alertaRepository.crear(alerta, null)
         startActivity(Intent(this, LlamadaEmergenciaActivity::class.java).apply {
             putExtra(LlamadaEmergenciaActivity.EXTRA_MODO, LlamadaEmergenciaActivity.MODO_EMERGENCIA)
+            putExtra(LlamadaEmergenciaActivity.EXTRA_ES_NUEVA, true)
         })
     }
 
@@ -97,6 +98,7 @@ class EmergenciaMenuActivity : AppCompatActivity() {
             putExtra(LlamadaEmergenciaActivity.EXTRA_MODO, LlamadaEmergenciaActivity.MODO_CONTACTO)
             putExtra(LlamadaEmergenciaActivity.EXTRA_CONTACTO_NOMBRE, prioritario.nombre)
             putExtra(LlamadaEmergenciaActivity.EXTRA_CONTACTO_TELEFONO, prioritario.telefono)
+            putExtra(LlamadaEmergenciaActivity.EXTRA_ES_NUEVA, true)
         })
     }
 
