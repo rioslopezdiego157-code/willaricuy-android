@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila de un ContactoEmergencia dentro del RecyclerView de ContactosEmergenciaActivity. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="@dimen/emg_alto_fila_contacto" android:layout_marginBottom="12dp" android:background="@drawable/fondo_fila" android:elevation="2dp" android:padding="14dp" android:gravity="center_vertical" android:orientation="horizontal">
+
+    <FrameLayout android:layout_width="@dimen/emg_avatar_pequeno" android:layout_height="@dimen/emg_avatar_pequeno">
+        <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/fondo_circulo_turquesa"/>
+        <TextView android:id="@+id/textoInicialContacto" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:fontFamily="@font/nunito_extrabold" android:textColor="@color/blanco" android:textSize="16sp" android:text="M"/>
+    </FrameLayout>
+
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <TextView android:id="@+id/textoNombreContacto" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/inter_bold" android:textColor="@color/texto" android:textSize="15sp" android:text="Mamá"/>
+        </LinearLayout>
+        <TextView android:id="@+id/textoTelefonoContacto" style="@style/TextoCuerpoChico" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="+51 987 654 321"/>
+    </LinearLayout>
+
+    <ImageButton android:id="@+id/botonFavorito" android:layout_width="40dp" android:layout_height="40dp" android:background="@android:color/transparent" android:src="@drawable/ic_estrella_llena" android:scaleType="center" android:contentDescription="@string/descripcion_favorito"/>
+    <ImageButton android:id="@+id/botonEditarContacto" android:layout_width="40dp" android:layout_height="40dp" android:background="@android:color/transparent" android:src="@drawable/ic_editar" android:scaleType="center" android:contentDescription="@string/descripcion_editar"/>
+    <ImageButton android:id="@+id/botonEliminarContacto" android:layout_width="40dp" android:layout_height="40dp" android:background="@android:color/transparent" android:src="@drawable/ic_eliminar" android:scaleType="center" android:contentDescription="@string/descripcion_eliminar"/>
+</LinearLayout>

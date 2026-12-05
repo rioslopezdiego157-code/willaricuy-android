@@ -76,4 +76,96 @@
     <string name="solo_24_horas">Mostrar solo atención 24 horas</string>
     <string name="hint_chat">Escribe tu consulta o un número (1-4)...</string>
     <string name="enviar">Enviar</string>
+
+    <!-- Módulo 2: Emergencia y Contactos (Juana) -->
+    <string name="numero_emergencia">105</string>
+    <string name="titulo_menu_emergencia">EMERGENCIA</string>
+    <string name="subtitulo_menu_emergencia">Selecciona la acción que necesitas.</string>
+    <string name="aviso_acciones_silenciosas">Todas las acciones son silenciosas y rápidas</string>
+    <string name="opcion_llamar_emergencias">Llamar a emergencias</string>
+    <string name="opcion_llamar_emergencias_desc">Contacta directamente con los servicios de emergencia.</string>
+    <string name="opcion_compartir_ubicacion">Compartir mi ubicación</string>
+    <string name="opcion_compartir_ubicacion_desc">Envía tu posición en tiempo real a tus contactos de confianza.</string>
+    <string name="opcion_contactar_confianza">Contactar persona de confianza</string>
+    <string name="opcion_contactar_confianza_desc">Llama directamente a alguien cercano que pueda ayudarte.</string>
+    <string name="opcion_alerta_comunitaria">Activar alerta comunitaria</string>
+    <string name="opcion_alerta_comunitaria_desc">Notifica silenciosamente a personas cercanas con Willaricuy.</string>
+
+    <string name="sin_contactos_titulo">Aún no tienes contactos</string>
+    <string name="sin_contactos_mensaje">Agrega al menos un contacto de confianza para poder llamarlo en una emergencia.</string>
+    <string name="agregar_contacto_btn">Agregar contacto</string>
+    <string name="alerta_comunitaria_titulo">Alerta comunitaria</string>
+    <string name="alerta_comunitaria_registrada">Tu alerta comunitaria fue registrada. El mapa de alertas cercanas estará disponible cuando ese módulo esté activo.</string>
+
+    <!-- Llamada -->
+    <string name="segura">Segura</string>
+    <string name="llamando">Respaldo de llamada activo</string>
+    <string name="alerta_finalizada_estado">Alerta finalizada</string>
+    <string name="confirmar_finalizar_titulo">¿Finalizar la alerta activa?</string>
+    <string name="confirmar_finalizar_mensaje">Se detendrá el respaldo de esta alerta en curso.</string>
+    <string name="si_finalizar">Sí, finalizar</string>
+    <string name="seguir_aqui">Seguir aquí</string>
+    <string name="volver_a_contactar">Volver a contactar</string>
+    <string name="servicios_emergencia_titulo">Servicios de Emergencia</string>
+    <string name="servicios_emergencia_subtitulo">Línea de emergencia · Willaricuy</string>
+    <string name="ubicacion_compartida_nota">Tu ubicación también está siendo compartida con tus contactos de confianza.</string>
+    <string name="silenciar">Silenciar</string>
+    <string name="altavoz">Altavoz</string>
+    <string name="teclado">Teclado</string>
+    <string name="mensaje_boton">Mensaje</string>
+    <string name="toca_colgar">Toca para colgar</string>
+    <string name="check_ubicacion_enviada">Ubicación enviada</string>
+    <string name="check_notificacion_enviada">Notificación enviada</string>
+    <string name="check_alerta_enviada">Alerta enviada</string>
+    <string name="texto_sms_emergencia">Necesito ayuda. Esta es mi ubicación: %1$s</string>
+    <string name="accion_ver_ubicacion">Ubicación</string>
+    <string name="accion_ver_contactos">Contactos</string>
+    <string name="accion_volver_marcar">Volver a marcar</string>
+    <string name="finalizar_alerta_salir">Finalizar alerta y salir</string>
+
+    <!-- Contactos -->
+    <string name="titulo_contactos">Contactos de emergencia</string>
+    <string name="subtitulo_contactos">Gestiona quién recibe tus alertas</string>
+    <string name="agregar_contacto">+ Agregar contacto</string>
+    <string name="nuevo_contacto">Nuevo contacto</string>
+    <string name="editar_contacto">Editar contacto</string>
+    <string name="hint_nombre_contacto">Nombre</string>
+    <string name="hint_telefono_contacto">Teléfono</string>
+    <string name="elegir_de_agenda">Elegir de mi agenda</string>
+    <string name="sin_contactos_lista">Todavía no agregaste contactos de confianza.</string>
+    <string name="confirmar_eliminar_contacto">¿Eliminar a %1$s de tus contactos de confianza?</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="descripcion_favorito">Marcar como contacto prioritario</string>
+    <string name="descripcion_editar">Editar contacto</string>
+    <string name="descripcion_eliminar">Eliminar contacto</string>
+
+    <!-- Compartir ubicación -->
+    <string name="titulo_compartir_ubicacion">Ubicación compartida</string>
+    <string name="en_vivo">En vivo</string>
+    <string name="contactos_notificados">Contactos notificados</string>
+    <string name="notificada">Notificada</string>
+    <string name="pendiente_envio">Enviando…</string>
+    <string name="vigencia_ubicacion">Tu ubicación se compartirá durante las próximas 24 horas o hasta que decidas detenerla.</string>
+    <string name="detener_comparticion">Detener compartición</string>
+    <string name="esperando_ubicacion">Esperando señal de ubicación…</string>
+    <string name="sin_permiso_ubicacion">No se pudo acceder a tu ubicación. Revisa los permisos de ubicación del teléfono.</string>
+    <string name="sin_contactos_para_compartir">No tienes contactos de confianza registrados todavía.</string>
+    <string name="ubicacion_detenida_titulo">Ubicación detenida</string>
+    <string name="compartir_nuevamente">Compartir ubicación nuevamente</string>
+    <string name="ubicacion_detenida_aviso">Has detenido el envío de tu ubicación. Tus contactos ya no reciben actualizaciones.</string>
+    <string name="estado_cancelado_envio">Cancelado</string>
+    <!-- Historial -->
+    <string name="titulo_historial">Historial de alertas</string>
+    <string name="historial_vacio">Todavía no registraste alertas de emergencia.</string>
+    <string name="tipo_alerta_emergencia">Llamada a emergencias</string>
+    <string name="tipo_alerta_ubicacion">Ubicación compartida</string>
+    <string name="tipo_alerta_contacto">Llamada a contacto de confianza</string>
+    <string name="tipo_alerta_comunitaria">Alerta comunitaria</string>
+    <string name="estado_activa">Activa</string>
+    <string name="estado_finalizada">Finalizada</string>
+    <string name="estado_cancelada">Cancelada</string>
+    <string name="estado_expirada">Expirada</string>
+    <string name="destinatarios_formato">%1$d contacto(s) notificado(s)</string>
+    <string name="cerrar">Cerrar</string>
+    <string name="error_generico">Ocurrió un error. Revisa los datos.</string>
 </resources>

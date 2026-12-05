@@ -1,0 +1,86 @@
+package com.example.willaricuy.emergencia.red
+
+import com.example.willaricuy.emergencia.integracion.SesionProvider
+import com.example.willaricuy.emergencia.integracion.TipoSesion
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URL
+
+class ApiException(mensaje: String, causa: Throwable? = null) : Exception(mensaje, causa)
+
+class RespuestaApi(val codigo: Int, val cuerpo: String) {
+    val exitosa: Boolean
+        get() = codigo in 200..299
+
+    fun comoJson(): JSONObject? = try {
+        JSONObject(cuerpo)
+    } catch (e: org.json.JSONException) {
+        null
+    }
+
+    fun comoArreglo(): JSONArray? = try {
+        JSONArray(cuerpo)
+    } catch (e: org.json.JSONException) {
+        null
+    }
+}
+
+class ApiClient(private val urlBase: String, private val sesionProvider: SesionProvider) {
+
+    init {
+        require(urlBase.startsWith("https://")) { "La URL base de la API debe usar HTTPS." }
+    }
+
+    fun get(ruta: String, token: String? = null): RespuestaApi = ejecutar("GET", ruta, null, token)
+
+    fun post(ruta: String, cuerpo: JSONObject, token: String? = null): RespuestaApi =
+        ejecutar("POST", ruta, cuerpo, token)
+
+    fun patch(ruta: String, cuerpo: JSONObject, token: String? = null): RespuestaApi =
+        ejecutar("PATCH", ruta, cuerpo, token)
+
+    private fun ejecutar(metodo: String, ruta: String, cuerpo: JSONObject?, token: String?): RespuestaApi {
+        val conexion = try {
+            URL(urlBase.trimEnd('/') + ruta).openConnection() as HttpURLConnection
+        } catch (e: IOException) {
+            throw ApiException(MENSAJE_SIN_CONEXION, e)
+        }
+        try {
+            conexion.requestMethod = metodo
+            conexion.connectTimeout = TIEMPO_ESPERA_MS
+            conexion.readTimeout = TIEMPO_ESPERA_MS
+            conexion.setRequestProperty("Accept", "application/json")
+            aplicarIdentidad(conexion, token)
+            if (cuerpo != null) {
+                conexion.doOutput = true
+                conexion.setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                conexion.outputStream.use { it.write(cuerpo.toString().toByteArray(Charsets.UTF_8)) }
+            }
+            val codigo = conexion.responseCode
+            val flujo = if (codigo in 200..299) conexion.inputStream else conexion.errorStream
+            val texto = flujo?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty()
+            return RespuestaApi(codigo, texto)
+        } catch (e: IOException) {
+            throw ApiException(MENSAJE_SIN_CONEXION, e)
+        } finally {
+            conexion.disconnect()
+        }
+    }
+
+    private fun aplicarIdentidad(conexion: HttpURLConnection, tokenExplicito: String?) {
+        val sesion = sesionProvider.obtenerSesion()
+        val token = tokenExplicito ?: sesion.token
+        when {
+            !token.isNullOrBlank() -> conexion.setRequestProperty("Authorization", "Bearer $token")
+            sesion.tipo == TipoSesion.INVITADO -> conexion.setRequestProperty(CABECERA_DISPOSITIVO, sesion.identificadorLocal)
+        }
+    }
+
+    companion object {
+        private const val TIEMPO_ESPERA_MS = 10_000
+        private const val CABECERA_DISPOSITIVO = "X-Identificador-Local"
+        private const val MENSAJE_SIN_CONEXION = "No se pudo conectar con el servidor."
+    }
+}

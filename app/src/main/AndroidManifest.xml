@@ -1,10 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Permisos del Módulo 2 (Emergencia y Contactos). -->
+    <!-- No se declara READ_CONTACTS: PickContact entrega un URI de lectura puntual
+         otorgado por el selector de contactos del sistema, sin exponer toda la agenda. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <application android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules" android:icon="@drawable/logo_willaricuy" android:label="@string/app_name" android:supportsRtl="true" android:theme="@style/Theme.Willaricuy">
         <activity android:name=".ChatSimuladoActivity" android:exported="false" android:parentActivityName=".ComunidadActivity"/>
         <activity android:name=".OrientacionActivity" android:exported="false" android:parentActivityName=".ComunidadActivity"/>
         <activity android:name=".ComunidadActivity" android:exported="false" android:parentActivityName=".MainActivity"/>
         <activity android:name=".ConfiguracionActivity" android:exported="false" android:parentActivityName=".MainActivity"/>
+        <!-- Módulo 2: Emergencia y Contactos (Juana) -->
+        <activity android:name=".EmergenciaMenuActivity" android:exported="false" android:parentActivityName=".MainActivity"/>
+        <activity android:name=".LlamadaEmergenciaActivity" android:exported="false" android:parentActivityName=".EmergenciaMenuActivity" android:launchMode="singleTop"/>
+        <activity android:name=".ContactosEmergenciaActivity" android:exported="false" android:parentActivityName=".EmergenciaMenuActivity"/>
+        <activity android:name=".CompartirUbicacionActivity" android:exported="false" android:parentActivityName=".EmergenciaMenuActivity"/>
+        <activity android:name=".HistorialAlertasActivity" android:exported="false" android:parentActivityName=".EmergenciaMenuActivity"/>
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

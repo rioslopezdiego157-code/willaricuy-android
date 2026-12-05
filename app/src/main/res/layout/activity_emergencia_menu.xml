@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menú principal del Módulo 2: 4 acciones silenciosas de emergencia. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/fondo">
+
+    <LinearLayout android:id="@+id/contenidoPantalla" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+
+        <include layout="@layout/encabezado"/>
+
+        <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/emg_padding_pantalla">
+
+                <TextView style="@style/TextoTitulo" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/titulo_menu_emergencia"/>
+                <TextView style="@style/TextoCuerpo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:layout_marginBottom="@dimen/emg_espacio_medio" android:text="@string/subtitulo_menu_emergencia"/>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/emg_espacio_grande" android:background="@drawable/fondo_aviso_coral" android:padding="12dp" android:gravity="center_vertical">
+                    <View android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/fondo_circulo_coral" android:layout_marginEnd="10dp"/>
+                    <TextView style="@style/TextoCuerpoChico" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="@color/coral_oscuro" android:text="@string/aviso_acciones_silenciosas"/>
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/tarjetaLlamarEmergencias" style="@style/TarjetaOpcionEmergencia">
+                    <FrameLayout
+                        android:layout_width="@dimen/emg_radio_circulo_icono"
+                        android:layout_height="@dimen/emg_radio_circulo_icono">
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/fondo_circulo_coral"/>
+                        <ImageView
+                            android:layout_width="@dimen/emg_tamano_icono"
+                            android:layout_height="@dimen/emg_tamano_icono"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_telefono_blanco"
+                            android:importantForAccessibility="no"/>
+                    </FrameLayout>
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/emg_espacio_medio"
+                        android:orientation="vertical">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="@font/inter_bold" android:textColor="@color/texto" android:textSize="15sp" android:text="@string/opcion_llamar_emergencias"/>
+                        <TextView style="@style/TextoCuerpoChico" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/opcion_llamar_emergencias_desc"/>
+                    </LinearLayout>
+                    <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_flecha_derecha" android:importantForAccessibility="no"/>
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/tarjetaCompartirUbicacion" style="@style/TarjetaOpcionEmergencia">
+                    <FrameLayout
+                        android:layout_width="@dimen/emg_radio_circulo_icono"
+                        android:layout_height="@dimen/emg_radio_circulo_icono">
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/fondo_circulo_turquesa"/>
+                        <ImageView
+                            android:layout_width="@dimen/emg_tamano_icono"
+                            android:layout_height="@dimen/emg_tamano_icono"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_ubicacion_blanco"
+                            android:importantForAccessibility="no"/>
+                    </FrameLayout>
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/emg_espacio_medio"
+                        android:orientation="vertical">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="@font/inter_bold" android:textColor="@color/texto" android:textSize="15sp" android:text="@string/opcion_compartir_ubicacion"/>
+                        <TextView style="@style/TextoCuerpoChico" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/opcion_compartir_ubicacion_desc"/>
+                    </LinearLayout>
+                    <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_flecha_derecha" android:importantForAccessibility="no"/>
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/tarjetaContactarConfianza" style="@style/TarjetaOpcionEmergencia">
+                    <FrameLayout
+                        android:layout_width="@dimen/emg_radio_circulo_icono"
+                        android:layout_height="@dimen/emg_radio_circulo_icono">
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/fondo_circulo_azul"/>
+                        <ImageView
+                            android:layout_width="@dimen/emg_tamano_icono"
+                            android:layout_height="@dimen/emg_tamano_icono"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_persona_blanco"
+                            android:importantForAccessibility="no"/>
+                    </FrameLayout>
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/emg_espacio_medio"
+                        android:orientation="vertical">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="@font/inter_bold" android:textColor="@color/texto" android:textSize="15sp" android:text="@string/opcion_contactar_confianza"/>
+                        <TextView style="@style/TextoCuerpoChico" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/opcion_contactar_confianza_desc"/>
+                    </LinearLayout>
+                    <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_flecha_derecha" android:importantForAccessibility="no"/>
+                </LinearLayout>
+
+                <LinearLayout android:id="@+id/tarjetaAlertaComunitaria" style="@style/TarjetaOpcionEmergencia">
+                    <FrameLayout
+                        android:layout_width="@dimen/emg_radio_circulo_icono"
+                        android:layout_height="@dimen/emg_radio_circulo_icono">
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/fondo_circulo_salvia"/>
+                        <ImageView
+                            android:layout_width="@dimen/emg_tamano_icono"
+                            android:layout_height="@dimen/emg_tamano_icono"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_campana_blanco"
+                            android:importantForAccessibility="no"/>
+                    </FrameLayout>
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/emg_espacio_medio"
+                        android:orientation="vertical">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="@font/inter_bold" android:textColor="@color/texto" android:textSize="15sp" android:text="@string/opcion_alerta_comunitaria"/>
+                        <TextView style="@style/TextoCuerpoChico" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/opcion_alerta_comunitaria_desc"/>
+                    </LinearLayout>
+                    <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_flecha_derecha" android:importantForAccessibility="no"/>
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+
+    <include layout="@layout/vista_discreta"/>
+</FrameLayout>
