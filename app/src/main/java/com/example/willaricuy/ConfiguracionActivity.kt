@@ -9,7 +9,6 @@ import android.widget.ImageButton
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 
 // Reúne los ajustes del perfil y guarda las preferencias en el teléfono.
 class ConfiguracionActivity : AppCompatActivity() {
@@ -28,10 +27,7 @@ class ConfiguracionActivity : AppCompatActivity() {
         }
         findViewById<TextView>(R.id.tituloEncabezado).setText(R.string.perfil)
         findViewById<Button>(R.id.botonOcultar).setOnClickListener { vistaDiscreta.mostrar() }
-        // finish evita apilar otra pantalla de Inicio cada vez que volvemos.
-        findViewById<TextView>(R.id.botonInicio).setOnClickListener { finish() }
-        findViewById<TextView>(R.id.botonInicio).setTextColor(ContextCompat.getColor(this, R.color.texto_secundario))
-        findViewById<TextView>(R.id.botonPerfil).setTextColor(ContextCompat.getColor(this, R.color.turquesa_oscuro))
+        configurarNavegacionPrincipal(PestanaPrincipal.PERFIL)
         findViewById<View>(R.id.filaContactos).setOnClickListener {
             startActivity(Intent(this, ContactosEmergenciaActivity::class.java))
         }

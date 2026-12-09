@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- La bandeja y el detalle comparten encabezado, mensaje de estado y acciones. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo">
+
+    <LinearLayout
+        android:id="@+id/contenidoPantalla"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <include layout="@layout/encabezado" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/emg_padding_pantalla">
+
+                <LinearLayout
+                    android:id="@+id/contenidoAlertaComunitaria"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/estadoAlertaComunitaria"
+                        style="@style/TextoTitulo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <TextView
+                        android:id="@+id/resumenAlertaComunitaria"
+                        style="@style/TextoCuerpo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/emg_espacio_pequeno" />
+
+                    <TextView
+                        android:id="@+id/vencimientoAlertaComunitaria"
+                        style="@style/TextoCuerpoChico"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/emg_espacio_medio" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/mensajeAlertaComunitaria"
+                    style="@style/TextoCuerpo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/emg_espacio_medio"
+                    android:accessibilityLiveRegion="polite"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:id="@+id/listaAlertasComunitarias"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <Button
+                    android:id="@+id/botonAccionAlertaComunitaria"
+                    style="@style/BotonWillaricuy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/emg_espacio_medio"
+                    android:background="@drawable/fondo_turquesa"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:textColor="@color/blanco"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/botonCerrarAlertaComunitaria"
+                    style="@style/BotonWillaricuy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/emg_espacio_pequeno"
+                    android:background="@drawable/fondo_aviso_coral"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:textColor="@color/coral_oscuro"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/botonActualizarAlertaComunitaria"
+                    style="@style/BotonWillaricuy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/emg_espacio_pequeno"
+                    android:text="@string/alerta_actualizar"
+                    android:textColor="@color/turquesa_oscuro" />
+
+                <LinearLayout
+                    android:id="@+id/opcionesBandejaComunitaria"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <Button
+                        android:id="@+id/botonParticipacionComunitaria"
+                        style="@style/BotonWillaricuy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/emg_espacio_pequeno"
+                        android:background="@drawable/fondo_fila"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:text="@string/alertas_participacion"
+                        android:textColor="@color/turquesa_oscuro" />
+
+                    <Button
+                        android:id="@+id/botonMisAlertas"
+                        style="@style/BotonWillaricuy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/emg_espacio_pequeno"
+                        android:background="@drawable/fondo_fila"
+                        android:foreground="?attr/selectableItemBackground"
+                        android:text="@string/alertas_emitidas_titulo"
+                        android:textColor="@color/turquesa_oscuro" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+
+    <include layout="@layout/vista_discreta" />
+</FrameLayout>

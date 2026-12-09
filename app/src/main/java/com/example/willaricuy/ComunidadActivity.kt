@@ -9,7 +9,6 @@ import android.widget.ImageButton
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 
 class ComunidadActivity : AppCompatActivity() {
     private lateinit var vistaDiscreta: VistaDiscreta
@@ -27,11 +26,7 @@ class ComunidadActivity : AppCompatActivity() {
         }
         findViewById<TextView>(R.id.tituloEncabezado).setText(R.string.comunidad)
         findViewById<Button>(R.id.botonOcultar).setOnClickListener { vistaDiscreta.mostrar() }
-        findViewById<TextView>(R.id.botonInicio).setOnClickListener { finish() }
-        findViewById<TextView>(R.id.botonPerfil).setOnClickListener {
-            startActivity(Intent(this, ConfiguracionActivity::class.java))
-        }
-        findViewById<TextView>(R.id.botonInicio).setTextColor(ContextCompat.getColor(this, R.color.turquesa_oscuro))
+        configurarNavegacionPrincipal(PestanaPrincipal.GUIA)
 
         // 1. Botón Línea 100 (Marcación directa)
         findViewById<Button>(R.id.botonLlamarLinea100).setOnClickListener {

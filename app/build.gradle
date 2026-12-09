@@ -1,25 +1,47 @@
 plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
+    id 'com.google.gms.google-services' version '4.4.2' apply false
+}
+
+// El proyecto también compila sin Firebase para poder probar las pantallas por separado.
+if (file('google-services.json').isFile()) {
+    apply plugin: 'com.google.gms.google-services'
+}
+
+def apiComunitaria = providers.gradleProperty('API_COMUNITARIA_URL')
+    .orElse(providers.environmentVariable('API_COMUNITARIA_URL')).getOrElse('').trim()
+def urlComunitaria = apiComunitaria ? new URI(apiComunitaria) : null
+def esApiSegura = urlComunitaria?.scheme == 'https' && urlComunitaria?.host &&
+    !urlComunitaria.rawUserInfo && urlComunitaria.rawQuery == null && urlComunitaria.rawFragment == null
+def esApiLocal = urlComunitaria?.scheme == 'http' && urlComunitaria?.host in ['10.0.2.2', '127.0.0.1'] &&
+    !urlComunitaria.rawUserInfo && urlComunitaria.rawQuery == null && urlComunitaria.rawFragment == null
+if (apiComunitaria && !esApiSegura && !esApiLocal) {
+    throw new GradleException('API_COMUNITARIA_URL debe usar HTTPS o la dirección local de pruebas.')
 }
 
 android {
     namespace 'com.example.willaricuy'
-    compileSdk 32
+    compileSdk 33
 
     defaultConfig {
         applicationId "com.example.willaricuy"
         minSdk 21
-        targetSdk 32
+        targetSdk 33
         versionCode 2
         versionName "1.1"
         // URL base HTTPS del backend (vacía = modo simulado local). Nunca credenciales de BD.
         buildConfigField "String", "API_BASE_URL", "\"\""
+        buildConfigField 'String', 'API_COMUNITARIA_URL', groovy.json.JsonOutput.toJson(apiComunitaria)
 
     }
 
     buildTypes {
         release {
+            if (esApiLocal) {
+                // Las direcciones especiales del emulador solo funcionan en depuración.
+                buildConfigField 'String', 'API_COMUNITARIA_URL', '""'
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
@@ -38,4 +60,5 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.4.2'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation 'androidx.recyclerview:recyclerview:1.2.1'
+    implementation 'com.google.firebase:firebase-messaging:23.4.1'
 }

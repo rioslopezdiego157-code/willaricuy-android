@@ -4,12 +4,9 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
-import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 
-// Controla Inicio: las tarjetas principales, Perfil y la vista Ocultar.
+// Inicio reúne las dos formas de pedir ayuda y el acceso a los avisos.
 class MainActivity : AppCompatActivity() {
     private lateinit var vistaDiscreta: VistaDiscreta
 
@@ -17,29 +14,31 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         vistaDiscreta = VistaDiscreta(this)
-        findViewById<Button>(R.id.botonOcultar).setOnClickListener { vistaDiscreta.mostrar() }
-        findViewById<TextView>(R.id.botonPerfil).setOnClickListener {
-            // La configuración se abre como en los ejemplos del curso: con un Intent.
-            startActivity(Intent(this, ConfiguracionActivity::class.java))
+        configurarNavegacionPrincipal(PestanaPrincipal.INICIO)
+        initListeners()
+
+        if (savedInstanceState?.getBoolean("pantallaOculta") == true) {
+            vistaDiscreta.mostrar()
         }
-        findViewById<TextView>(R.id.botonInicio).setTextColor(ContextCompat.getColor(this, R.color.turquesa_oscuro))
-        // Emergencia ya tiene su módulo propio; Comunidad sigue con su Activity.
-        val abrirEmergencia = View.OnClickListener {
-            startActivity(Intent(this, EmergenciaMenuActivity::class.java))
-        }
-        val abrirComunidad = View.OnClickListener { 
-            startActivity(Intent(this, ComunidadActivity::class.java))
-        }
-        findViewById<View>(R.id.tarjetaEmergencia).setOnClickListener(abrirEmergencia)
-        findViewById<Button>(R.id.botonEmergencia).setOnClickListener(abrirEmergencia)
-        findViewById<View>(R.id.tarjetaComunidad).setOnClickListener(abrirComunidad)
-        findViewById<Button>(R.id.botonComunidad).setOnClickListener(abrirComunidad)
-        if (savedInstanceState?.getBoolean("pantallaOculta") == true) vistaDiscreta.mostrar()
     }
 
-    private fun mostrarPrueba() {
-        AlertDialog.Builder(this).setMessage(R.string.prueba)
-            .setPositiveButton(R.string.aceptar, null).show()
+    private fun initListeners() {
+        findViewById<Button>(R.id.botonOcultar).setOnClickListener { vistaDiscreta.mostrar() }
+
+        // El botón de emergencia usa el mismo flujo del 105 que el menú de ayuda.
+        findViewById<View>(R.id.tarjetaEmergencia).setOnClickListener {
+            val emergencia = Intent(this, EmergenciaMenuActivity::class.java)
+            emergencia.putExtra(EmergenciaMenuActivity.EXTRA_LLAMAR_EMERGENCIA, true)
+            startActivity(emergencia)
+        }
+
+        findViewById<View>(R.id.tarjetaPedirAyuda).setOnClickListener {
+            startActivity(Intent(this, EmergenciaMenuActivity::class.java))
+        }
+
+        findViewById<View>(R.id.botonAlertasRecibidas).setOnClickListener {
+            startActivity(Intent(this, AlertaRecibidaActivity::class.java))
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

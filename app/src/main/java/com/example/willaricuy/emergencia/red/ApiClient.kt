@@ -27,10 +27,18 @@ class RespuestaApi(val codigo: Int, val cuerpo: String) {
     }
 }
 
-class ApiClient(private val urlBase: String, private val sesionProvider: SesionProvider) {
+class ApiClient(
+    private val urlBase: String,
+    private val sesionProvider: SesionProvider? = null,
+    permitirHttpLocal: Boolean = false
+) {
 
     init {
-        require(urlBase.startsWith("https://")) { "La URL base de la API debe usar HTTPS." }
+        val url = URL(urlBase)
+        val esLocal = url.protocol == "http" && url.host in setOf("10.0.2.2", "127.0.0.1")
+        require(url.protocol == "https" || permitirHttpLocal && esLocal) {
+            "La URL base de la API debe usar HTTPS."
+        }
     }
 
     fun get(ruta: String, token: String? = null): RespuestaApi = ejecutar("GET", ruta, null, token)
@@ -41,6 +49,9 @@ class ApiClient(private val urlBase: String, private val sesionProvider: SesionP
     fun patch(ruta: String, cuerpo: JSONObject, token: String? = null): RespuestaApi =
         ejecutar("PATCH", ruta, cuerpo, token)
 
+    fun put(ruta: String, cuerpo: JSONObject? = null, token: String? = null): RespuestaApi =
+        ejecutar("PUT", ruta, cuerpo, token)
+
     private fun ejecutar(metodo: String, ruta: String, cuerpo: JSONObject?, token: String?): RespuestaApi {
         val conexion = try {
             URL(urlBase.trimEnd('/') + ruta).openConnection() as HttpURLConnection
@@ -49,6 +60,11 @@ class ApiClient(private val urlBase: String, private val sesionProvider: SesionP
         }
         try {
             conexion.requestMethod = metodo
+            // Las solicitudes autenticadas de la API no se reenvían a otros destinos.
+            if (token != null) {
+                conexion.instanceFollowRedirects = false
+                conexion.useCaches = false
+            }
             conexion.connectTimeout = TIEMPO_ESPERA_MS
             conexion.readTimeout = TIEMPO_ESPERA_MS
             conexion.setRequestProperty("Accept", "application/json")
@@ -70,8 +86,12 @@ class ApiClient(private val urlBase: String, private val sesionProvider: SesionP
     }
 
     private fun aplicarIdentidad(conexion: HttpURLConnection, tokenExplicito: String?) {
-        val sesion = sesionProvider.obtenerSesion()
-        val token = tokenExplicito ?: sesion.token
+        if (!tokenExplicito.isNullOrBlank()) {
+            conexion.setRequestProperty("Authorization", "Bearer $tokenExplicito")
+            return
+        }
+        val sesion = sesionProvider?.obtenerSesion() ?: return
+        val token = sesion.token
         when {
             !token.isNullOrBlank() -> conexion.setRequestProperty("Authorization", "Bearer $token")
             sesion.tipo == TipoSesion.INVITADO -> conexion.setRequestProperty(CABECERA_DISPOSITIVO, sesion.identificadorLocal)

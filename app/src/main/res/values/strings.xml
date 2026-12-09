@@ -94,8 +94,6 @@
     <string name="sin_contactos_titulo">Aún no tienes contactos</string>
     <string name="sin_contactos_mensaje">Agrega al menos un contacto de confianza para poder llamarlo en una emergencia.</string>
     <string name="agregar_contacto_btn">Agregar contacto</string>
-    <string name="alerta_comunitaria_titulo">Alerta comunitaria</string>
-    <string name="alerta_comunitaria_registrada">Tu alerta comunitaria fue registrada. El mapa de alertas cercanas estará disponible cuando ese módulo esté activo.</string>
 
     <!-- Llamada -->
     <string name="segura">Segura</string>

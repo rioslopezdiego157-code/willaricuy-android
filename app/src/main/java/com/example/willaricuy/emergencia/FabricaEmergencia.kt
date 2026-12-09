@@ -5,8 +5,6 @@ import com.example.willaricuy.BuildConfig
 import com.example.willaricuy.contactos.ContactoRemotoApi
 import com.example.willaricuy.contactos.ContactoRepository
 import com.example.willaricuy.contactos.ContactoRepositoryLocal
-import com.example.willaricuy.emergencia.integracion.AlertaComunitariaNavigator
-import com.example.willaricuy.emergencia.integracion.AlertaComunitariaNavigatorPendiente
 import com.example.willaricuy.emergencia.integracion.PrivacidadLocalPorDefecto
 import com.example.willaricuy.emergencia.integracion.PrivacidadProvider
 import com.example.willaricuy.emergencia.integracion.SesionInvitadoPorDefecto
@@ -21,7 +19,6 @@ class FabricaEmergencia private constructor(contexto: Context) {
 
     var sesionProvider: SesionProvider = SesionInvitadoPorDefecto(preferencias)
     var privacidadProvider: PrivacidadProvider = PrivacidadLocalPorDefecto(this.contexto)
-    var alertaComunitariaNavigator: AlertaComunitariaNavigator = AlertaComunitariaNavigatorPendiente()
 
     private val apiClient: ApiClient?
         get() = BuildConfig.API_BASE_URL.takeIf { it.startsWith(PREFIJO_HTTPS) }

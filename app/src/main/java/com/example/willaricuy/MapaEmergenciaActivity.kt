@@ -1,0 +1,246 @@
+package com.example.willaricuy
+
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.View
+import android.view.WindowManager
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.example.willaricuy.alertas.ExtrasAlerta
+import com.example.willaricuy.alertas.ImagenMapaEmergencia
+import com.example.willaricuy.alertas.PuntoMapa
+import com.example.willaricuy.alertas.RepositorioAlertasComunitarias
+import com.example.willaricuy.emergencia.integracion.QuickEscapeNavigator
+import com.example.willaricuy.emergencia.util.EjecutorTareas
+import java.text.SimpleDateFormat
+import java.util.Locale
+import java.util.TimeZone
+import java.util.concurrent.Executors
+import java.util.concurrent.Future
+
+class MapaEmergenciaActivity : AppCompatActivity() {
+    private lateinit var quickEscape: QuickEscapeNavigator
+    private lateinit var repositorio: RepositorioAlertasComunitarias
+    private lateinit var imagenMapa: ImagenMapaEmergencia
+    private lateinit var mensaje: TextView
+    private lateinit var titulo: TextView
+    private lateinit var imagen: ImageView
+    private lateinit var atribucion: TextView
+    private lateinit var botonExterno: Button
+    private lateinit var botonReintentar: Button
+    private var puntoActual: PuntoMapa? = null
+    private var consultando = false
+    private var esperandoMapaExterno = false
+    private var numeroConsulta = 0
+    private var venceUbicacionEn = 0L
+    private val hiloMapa = Executors.newSingleThreadExecutor()
+    private var descarga: Future<*>? = null
+
+    private val reloj = Handler(Looper.getMainLooper())
+    private val ocultarUbicacion = Runnable {
+        val vencida = System.currentTimeMillis() >= venceUbicacionEn
+        borrarUbicacion()
+        if (vencida) mostrarMensaje(R.string.mapa_emergencia_bloqueado)
+        else mostrarMensaje(R.string.mapa_emergencia_revalidar, conReintento = true)
+    }
+    private val recarga = object : Runnable {
+        override fun run() {
+            consultarUbicacion()
+            reloj.postDelayed(this, INTERVALO_REVISAR)
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        setContentView(R.layout.activity_mapa_emergencia)
+        initUi()
+        quickEscape.restaurarEstado(savedInstanceState)
+    }
+
+    private fun initUi() {
+        quickEscape = QuickEscapeNavigator(this)
+        repositorio = RepositorioAlertasComunitarias.obtener(this)
+        imagenMapa = ImagenMapaEmergencia(applicationContext)
+        mensaje = findViewById(R.id.mensajeMapaEmergencia)
+        titulo = findViewById(R.id.tituloUbicacionMapa)
+        imagen = findViewById(R.id.imagenMapaEmergencia)
+        atribucion = findViewById(R.id.atribucionMapaEmergencia)
+        botonExterno = findViewById(R.id.botonMapaExterno)
+        botonReintentar = findViewById(R.id.botonReintentarMapa)
+
+        findViewById<TextView>(R.id.tituloEncabezado).setText(R.string.mapa_emergencia_titulo)
+        findViewById<View>(R.id.botonVolver).apply {
+            visibility = View.VISIBLE
+            contentDescription = getString(R.string.alerta_volver)
+            setOnClickListener { finish() }
+        }
+        botonExterno.setOnClickListener {
+            esperandoMapaExterno = true
+            consultarUbicacion()
+        }
+        botonReintentar.setOnClickListener { consultarUbicacion(reintentar = true) }
+        atribucion.setOnClickListener {
+            abrirEnOtraApp(Uri.parse("https://www.openstreetmap.org/copyright"))
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        mostrarMensaje(R.string.alerta_abriendo)
+        consultarUbicacion()
+        reloj.postDelayed(recarga, INTERVALO_REVISAR)
+    }
+
+    override fun onPause() {
+        reloj.removeCallbacks(recarga)
+        ++numeroConsulta
+        consultando = false
+        borrarUbicacion()
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        hiloMapa.shutdownNow()
+        super.onDestroy()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        quickEscape.guardarEstado(outState)
+        super.onSaveInstanceState(outState)
+    }
+
+    @Deprecated("Permite usar Atrás para regresar de la vista discreta.")
+    override fun onBackPressed() {
+        if (!quickEscape.volverSiEstaVisible()) super.onBackPressed()
+    }
+
+    // Consulto el permiso cada vez que abro el mapa y mientras permanece visible.
+    private fun consultarUbicacion(reintentar: Boolean = false) {
+        val id = intent.getStringExtra(ExtrasAlerta.ID)
+        if (id.isNullOrBlank()) {
+            mostrarMensaje(R.string.mapa_emergencia_bloqueado)
+            return
+        }
+        if (consultando) return
+        consultando = true
+        botonReintentar.isEnabled = false
+        val numero = ++numeroConsulta
+
+        EjecutorTareas.enSegundoPlano({ repositorio.detalle(id) }) { resultado ->
+            if (isDestroyed || isFinishing || numero != numeroConsulta) return@enSegundoPlano
+            consultando = false
+            botonReintentar.isEnabled = true
+            resultado.onSuccess { alerta ->
+                val latitud = alerta.latitud
+                val longitud = alerta.longitud
+                val permitido = alerta.respuesta == null || alerta.respuesta == "ACEPTADA"
+                val vencimiento = leerVencimiento(alerta.expiraEn)
+                if (alerta.estado != "ACTIVA" || !permitido || latitud == null ||
+                    longitud == null || vencimiento <= System.currentTimeMillis()
+                ) {
+                    borrarUbicacion()
+                    mostrarMensaje(R.string.mapa_emergencia_bloqueado)
+                } else {
+                    val abrirExterno = esperandoMapaExterno
+                    esperandoMapaExterno = false
+                    val punto = PuntoMapa(latitud, longitud, alerta.respuesta == "ACEPTADA")
+                    if (punto != puntoActual || reintentar) mostrarMapa(punto)
+                    programarOcultamiento(vencimiento)
+                    if (abrirExterno) abrirMapaExterno()
+                }
+            }.onFailure {
+                borrarUbicacion()
+                mostrarMensaje(R.string.alerta_error_consulta, conReintento = true)
+            }
+        }
+    }
+
+    // Oculto el punto al vencer la alerta o si paso demasiado tiempo sin validar el acceso.
+    private fun programarOcultamiento(vencimiento: Long) {
+        venceUbicacionEn = vencimiento
+        reloj.removeCallbacks(ocultarUbicacion)
+        val restante = (vencimiento - System.currentTimeMillis()).coerceIn(0L, VIGENCIA_CONSULTA)
+        reloj.postDelayed(ocultarUbicacion, restante)
+    }
+
+    private fun leerVencimiento(fecha: String): Long {
+        val formato = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US)
+        formato.timeZone = TimeZone.getTimeZone("UTC")
+        formato.isLenient = false
+        return runCatching { formato.parse(fecha)?.time }.getOrNull() ?: 0L
+    }
+
+    // Las imágenes del mapa se descargan aparte para que no demoren las consultas de alertas.
+    private fun mostrarMapa(punto: PuntoMapa) {
+        borrarUbicacion()
+        puntoActual = punto
+        val textoTitulo = if (punto.aproximado) R.string.mapa_emergencia_zona else R.string.mapa_emergencia_propia
+        titulo.setText(textoTitulo)
+        titulo.visibility = View.VISIBLE
+        imagen.contentDescription = getString(textoTitulo)
+        botonExterno.visibility = View.VISIBLE
+        mostrarMensaje(R.string.mapa_emergencia_cargando)
+
+        descarga = hiloMapa.submit {
+            val resultado = runCatching { imagenMapa.cargar(punto) }
+            runOnUiThread {
+                if (isDestroyed || isFinishing || puntoActual !== punto) return@runOnUiThread
+                resultado.onSuccess { mapa ->
+                    imagen.setImageBitmap(mapa)
+                    imagen.visibility = View.VISIBLE
+                    atribucion.visibility = View.VISIBLE
+                    mensaje.visibility = View.GONE
+                }.onFailure {
+                    mostrarMensaje(R.string.mapa_emergencia_error, conReintento = true)
+                }
+            }
+        }
+    }
+
+    private fun borrarUbicacion() {
+        reloj.removeCallbacks(ocultarUbicacion)
+        descarga?.cancel(true)
+        descarga = null
+        esperandoMapaExterno = false
+        puntoActual = null
+        titulo.visibility = View.GONE
+        imagen.setImageDrawable(null)
+        imagen.visibility = View.GONE
+        atribucion.visibility = View.GONE
+        botonExterno.visibility = View.GONE
+        botonReintentar.visibility = View.GONE
+    }
+
+    private fun mostrarMensaje(recurso: Int, conReintento: Boolean = false) {
+        mensaje.setText(recurso)
+        mensaje.visibility = View.VISIBLE
+        botonReintentar.visibility = if (conReintento) View.VISIBLE else View.GONE
+    }
+
+    private fun abrirMapaExterno() {
+        val punto = puntoActual ?: return
+        val posicion = "${punto.latitud},${punto.longitud}"
+        abrirEnOtraApp(Uri.parse("geo:$posicion?q=$posicion"))
+    }
+
+    private fun abrirEnOtraApp(uri: Uri) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, uri))
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(this, R.string.mapa_emergencia_sin_app, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private companion object {
+        const val INTERVALO_REVISAR = 10_000L
+        const val VIGENCIA_CONSULTA = 15_000L
+    }
+}

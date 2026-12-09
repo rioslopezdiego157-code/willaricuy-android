@@ -26,14 +26,7 @@ class OrientacionActivity : AppCompatActivity() {
             setOnClickListener { finish() }
         }
         findViewById<Button>(R.id.botonOcultar).setOnClickListener { vistaDiscreta.mostrar() }
-        findViewById<TextView>(R.id.botonInicio).setOnClickListener {
-            startActivity(Intent(this, MainActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-            })
-        }
-        findViewById<TextView>(R.id.botonPerfil).setOnClickListener {
-            startActivity(Intent(this, ConfiguracionActivity::class.java))
-        }
+        configurarNavegacionPrincipal(PestanaPrincipal.GUIA)
 
         configurarPantallaSegunModo()
 

@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
+import android.os.Build
 import android.os.Bundle
 import android.os.Looper
 import androidx.core.content.ContextCompat
@@ -45,17 +46,19 @@ class UbicacionHelper(contexto: Context) {
             return
         }
         try {
-            proveedores.mapNotNull { manager.getLastKnownLocation(it) }
-                .maxByOrNull { it.time }
-                ?.let { listener.alRecibirPosicion(aPosicion(it)) }
             val escucha = crearEscucha(listener)
+            escuchaActiva = escucha
             proveedores.forEach {
                 manager.requestLocationUpdates(it, INTERVALO_MS, DISTANCIA_MINIMA_M, escucha, Looper.getMainLooper())
             }
-            escuchaActiva = escucha
+            proveedores.mapNotNull { manager.getLastKnownLocation(it) }
+                .maxByOrNull { it.time }
+                ?.let { listener.alRecibirPosicion(aPosicion(it)) }
         } catch (e: SecurityException) {
+            detener()
             listener.alFallar(MotivoFalloUbicacion.SIN_PERMISO)
         } catch (e: RuntimeException) {
+            detener()
             listener.alFallar(MotivoFalloUbicacion.ERROR)
         }
     }
@@ -68,6 +71,7 @@ class UbicacionHelper(contexto: Context) {
     private fun proveedoresActivos(): List<String> {
         val candidatos = mutableListOf<String>()
         if (tienePermisoPreciso()) candidatos.add(LocationManager.GPS_PROVIDER)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) candidatos.add(LocationManager.FUSED_PROVIDER)
         candidatos.add(LocationManager.NETWORK_PROVIDER)
         return candidatos.filter { manager.isProviderEnabled(it) }
     }
@@ -84,7 +88,7 @@ class UbicacionHelper(contexto: Context) {
     }
 
     private fun aPosicion(ubicacion: Location) =
-        PosicionUbicacion(ubicacion.latitude, ubicacion.longitude, ubicacion.accuracy)
+        PosicionUbicacion(ubicacion.latitude, ubicacion.longitude, ubicacion.accuracy, ubicacion.time)
 
     private fun concedido(permiso: String): Boolean =
         ContextCompat.checkSelfPermission(contexto, permiso) == PackageManager.PERMISSION_GRANTED

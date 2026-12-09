@@ -11,5 +11,8 @@ keystore.properties
 key.properties
 .env
 .env.*
+!.env.example
+node_modules/
+backend/credenciales-firebase*.json
 .DS_Store
 __pycache__/

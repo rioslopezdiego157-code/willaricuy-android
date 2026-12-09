@@ -1,0 +1,18 @@
+{
+  "name": "willaricuy-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/servidor.js",
+    "db:verificar": "node src/administrar.js verificar",
+    "db:migrar": "node src/administrar.js migrar"
+  },
+  "dependencies": {
+    "google-auth-library": "11.4.0",
+    "pg": "8.23.1"
+  }
+}
