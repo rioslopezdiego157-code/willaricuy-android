@@ -99,6 +99,14 @@ class CompartirUbicacionActivity : AppCompatActivity(), UbicacionListener {
     }
 
     private fun iniciarComparticion() {
+        if (!FabricaEmergencia.obtener(this).privacidadProvider.compartirUbicacionContactos()) {
+            comparticionActiva = false
+            findViewById<TextView>(R.id.textoEstadoVivo).text = "Ubicación desactivada en privacidad"
+            findViewById<TextView>(R.id.textoVigenciaUbicacion).text = "Habilita compartir ubicación desde Perfil para continuar."
+            findViewById<Button>(R.id.botonDetenerComparticion).isEnabled = false
+            return
+        }
+        findViewById<Button>(R.id.botonDetenerComparticion).isEnabled = true
         val contactos = contactoRepository.obtenerTodos()
         val textoSinContactos = findViewById<View>(R.id.textoSinContactos)
         val boton = findViewById<Button>(R.id.botonDetenerComparticion)
@@ -161,6 +169,10 @@ class CompartirUbicacionActivity : AppCompatActivity(), UbicacionListener {
 
     override fun alRecibirPosicion(posicion: PosicionUbicacion) {
         if (!comparticionActiva) return
+        if (!FabricaEmergencia.obtener(this).privacidadProvider.compartirUbicacionContactos()) {
+            detenerComparticion()
+            return
+        }
         val alerta = alertaActual ?: return
         findViewById<View>(R.id.textoEstadoGps).visibility = View.GONE
         alertaRepository.enviarPosicion(alerta, posicion)

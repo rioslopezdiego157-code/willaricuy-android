@@ -6,10 +6,10 @@ Aplicación Android de acompañamiento y ayuda ante situaciones de violencia, de
 
 - Inicio con **Emergencia**, **Pedir ayuda** y acceso a la bandeja de alertas. La navegación principal reúne **Inicio**, **Guía** y **Perfil**.
 - Emisión, recepción y cancelación de alertas comunitarias. Los receptores pueden aceptar o rechazar la solicitud y consultar la zona aproximada en el mapa al aceptar.
-- Perfil y configuración de privacidad, notificaciones e idioma, con preferencias guardadas en el teléfono.
+- Perfil y configuración de privacidad, notificaciones e idioma, con preferencias guardadas en el teléfono. La cuenta es opcional y las funciones de emergencia siguen disponibles como invitado.
 - Opción **Ocultar**, que muestra una vista discreta con fecha y hora.
 
-El proyecto está en desarrollo. La cuenta de usuario sigue pendiente. Para probar las alertas, cada instalación usa su propia credencial y la disponibilidad como receptor se activa desde la bandeja. La aplicación consulta la API del backend, que se conecta a PostgreSQL.
+El proyecto está en desarrollo. El módulo de cuenta, perfil y privacidad añade registro, inicio/cierre de sesión, edición de alias, PIN local y respaldo voluntario de contactos; requiere configurar la API y aplicar la migración 002 en una base de pruebas. Para probar las alertas, cada instalación usa su propia credencial y la disponibilidad como receptor se activa desde la bandeja. La aplicación consulta la API del backend, que se conecta a PostgreSQL.
 
 ## Tecnologías
 

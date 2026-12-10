@@ -1,3 +1,4 @@
+import { manejarCuenta } from './cuenta.js';
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { consultas } from './consultas.js';
@@ -25,7 +26,7 @@ function obtenerCredencial(solicitud) {
     return createHash('sha256').update(coincidencia[1]).digest('hex');
 }
 
-async function leerJson(solicitud) {
+async function leerJson(solicitud, maximo = 4096) {
     if (!/^application\/json(?:\s*;|$)/i.test(solicitud.headers['content-type'] || '')) {
         throw new ErrorApi(415, 'La solicitud debe estar en formato JSON.');
     }
@@ -34,7 +35,7 @@ async function leerJson(solicitud) {
     let longitud = 0;
     for await (const parte of solicitud.iterator({ destroyOnReturn: false })) {
         longitud += parte.length;
-        if (longitud > 4096) {
+        if (longitud > maximo) {
             solicitud.resume();
             throw new ErrorApi(413, 'La solicitud es demasiado grande.');
         }
@@ -78,6 +79,7 @@ const servidor = createServer({ requestTimeout: 15000 }, async (solicitud, respu
             return responder(respuesta, migracion ? 200 : 503, { baseDatos: true, migracion });
         }
 
+        if (await manejarCuenta(solicitud, respuesta, ruta, metodo, leerJson, responder)) return;
         const credencial = obtenerCredencial(solicitud);
         const comunidad = '/api/comunidad';
 

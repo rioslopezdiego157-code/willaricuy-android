@@ -49,3 +49,33 @@ La bandeja funciona con la API aunque no se haya configurado Firebase o se retra
 - [db.js](src/db.js) lee la configuración y abre las conexiones a PostgreSQL.
 
 El prototipo identifica cada instalación con una credencial aleatoria. La base guarda el resumen de esa credencial. La cuenta del usuario se podrá integrar cuando esté listo el módulo de autenticación. La participación necesita actualizar su posición cada 15 minutos. Una alerta vence en una hora o al cancelarla. El emisor ve la ubicación que compartió. Quien acepta ve una ubicación aproximada. El proceso de limpieza elimina coordenadas vencidas y retira el registro de la alerta 24 horas después de finalizar.
+
+
+## Módulo de cuenta y privacidad
+
+La migración 002 crea el esquema independiente `willaricuy_cuenta` (usuario, sesión y respaldo de contactos). No modifica las tablas comunitarias. Usar una base de pruebas; `npm.cmd run db:migrar` ejecuta ambas migraciones. Nunca introducir las credenciales de PostgreSQL en Android o Git.
+
+La cuenta usa alias, correo y contraseña (10–128 caracteres); el servidor deriva la clave con scrypt y genera tokens aleatorios de siete días, guardando solamente su hash. La sesión de cuenta es distinta de la credencial de instalación comunitaria. Se usan consultas parametrizadas. Pruebas unitarias: `npm.cmd test`. La verificación del correo, recuperación de contraseña y límites distribuidos de peticiones quedan pendientes para producción.
+
+Rutas:
+- POST /api/auth/registro (alias, correo, clave, respaldoContactos)
+- POST /api/auth/login (correo, clave)
+- POST /api/auth/logout
+- GET /api/usuarios/me
+- PUT /api/usuarios/me (alias)
+- PUT /api/usuarios/preferencias (respaldoContactos)
+- POST /v1/contactos/respaldo (usuarioId, contactos)
+- GET /v1/contactos/respaldo
+
+Salvo registro/login, requieren Authorization: Bearer <token de cuenta>. Revocar el consentimiento elimina la copia remota en la misma transacción. El respaldo es opcional, una instantánea de contactos (nombre, teléfono, favorito e identificador), no incluye ubicación ni historial.
+
+### Prueba Android
+
+Compilar desde la raíz con la URL de la API local para el emulador:
+```powershell
+.\gradlew.bat :app:installDebug -PAPI_COMUNITARIA_URL=http://10.0.2.2:3000
+```
+
+Desde Perfil, crear cuenta de prueba con un alias y correo ficticios, comprobar login, edición, persistencia, cierre, respaldo y PIN. El PIN protege perfil y retorno de la vista discreta (Android 6+); no bloquea el acceso de emergencia en Inicio. En Android 5 la sesión registrada se conserva solo en memoria; en Android 6+ se cifra con Android Keystore si está disponible. La vista discreta es una protección visual, no oculta la aplicación del sistema ni garantiza seguridad contra acceso al dispositivo.
+
+No usar información real de personas en las pruebas. El servidor debe usar HTTPS fuera de depuración local. El módulo actual no sustituye una auditoría de seguridad, ni pruebas de entrega real de alertas. El foro sigue pendiente y debe consultar SesionManager para su acceso, además de autenticar cada solicitud en el servidor.
