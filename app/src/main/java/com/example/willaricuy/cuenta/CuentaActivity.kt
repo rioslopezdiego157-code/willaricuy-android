@@ -50,7 +50,8 @@ class CuentaActivity : AppCompatActivity() {
         alternar.text = if (modo == LOGIN) "Crear una cuenta" else "Ya tengo una cuenta"
         alternar.setOnClickListener {
             if (!ocupado) {
-                startActivity(Intent(this, CuentaActivity::class.java).putExtra("modo", if (modo == LOGIN) REGISTRO else LOGIN))
+                startActivity(Intent(this, CuentaActivity::class.java).putExtra("modo", if (modo == LOGIN) REGISTRO else LOGIN)
+                    .putExtra(EXTRA_CONFIGURACION_INICIAL, intent.getBooleanExtra(EXTRA_CONFIGURACION_INICIAL, false)))
                 finish()
             }
         }
@@ -80,7 +81,7 @@ class CuentaActivity : AppCompatActivity() {
         findViewById<EditText>(R.id.cuentaConfirmar).text.clear()
         EjecutorTareas.enSegundoPlano({
             when(modo) {
-                REGISTRO -> { repo.registrar(alias, correo, clave, respaldo); if (respaldo) runCatching { repo.respaldar() }.isSuccess else true }
+                REGISTRO -> { repo.registrar(alias, correo, clave, respaldo); if (respaldo && !intent.getBooleanExtra(EXTRA_CONFIGURACION_INICIAL, false)) runCatching { repo.respaldar() }.isSuccess else true }
                 LOGIN -> { repo.ingresar(correo, clave); true }
                 else -> { repo.editar(alias); true }
             }
@@ -110,6 +111,7 @@ class CuentaActivity : AppCompatActivity() {
     override fun onBackPressed() { if (!vista.volverSiEstaVisible() && !ocupado) super.onBackPressed() }
 
     companion object {
+        const val EXTRA_CONFIGURACION_INICIAL = "configuracionInicial"
         const val REGISTRO = "registro"
         const val LOGIN = "login"
         const val PERFIL = "perfil"

@@ -40,3 +40,14 @@ Para usar las alertas, configura la URL de la API al compilar. El [README del ba
 - `backend/`: API, conexión a PostgreSQL, consultas y migración de alertas comunitarias.
 - `gradle/`: configuración del Gradle Wrapper.
 - `licencias/`: licencias de las fuentes Inter y Nunito.
+
+### Configuración inicial (cuenta y privacidad)
+
+Desde la primera apertura mediante el icono de Willaricuy se muestra un asistente de cuatro pasos: bienvenida, cuenta (registro/inicio de sesión o invitado), contactos de confianza, y PIN/preferencias/pantalla discreta. Usa las pantallas existentes y la paleta compartida. Se puede saltar todo desde cualquier paso con «Ir a Inicio ahora», sin requerir conexión ni cuenta; el avance se conserva localmente y al terminar no vuelve a aparecer. El respaldo de los contactos en el asistente se solicita explícitamente después de agregarlos y solo aparece con consentimiento vigente; recuperar agrega sin eliminar contactos locales.
+
+Pruebas en un emulador de desarrollo (sin datos reales):
+1. Primera apertura: comprobar «Ir a Inicio ahora», sin backend ni sesión. Verificar que Inicio y el menú de ayuda se abren sin registrarse. No efectuar llamadas reales.
+2. Primera apertura con backend: crear cuenta de prueba, alternar registro/login si procede, comprobar que al regresar con sesión válida se muestran los contactos. Cancelar el formulario no debe avanzar.
+3. Añadir un contacto ficticio desde el gestor; verificar el contador. Sin consentimiento, los botones de respaldo/recuperación no aparecen. Con consentimiento, respaldar mediante confirmación y recuperar sin duplicar.
+4. Configurar PIN opcional, comprobar la pantalla discreta y elegir preferencias; finalizar y volver a abrir para verificar que el asistente no se repite. Comprobar que Perfil permite cambiar las opciones.
+5. Girar el emulador en cada paso y confirmar que se conserva el avance. Probar el botón Atrás y omitir contactos y PIN.

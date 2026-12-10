@@ -10,7 +10,6 @@ import com.example.willaricuy.cuenta.CuentaActivity
 import com.example.willaricuy.cuenta.CuentaRepository
 import com.example.willaricuy.cuenta.SesionManager
 import com.example.willaricuy.privacidad.PinManager
-import com.example.willaricuy.emergencia.EmergenciaPreferences
 import com.example.willaricuy.emergencia.util.EjecutorTareas
 import com.example.willaricuy.alertas.NotificacionesComunitarias
 import android.widget.Button
@@ -120,13 +119,7 @@ class ConfiguracionActivity : AppCompatActivity() {
                 1 -> AlertDialog.Builder(this).setMessage("¿Añadir a este teléfono los contactos respaldados? No se eliminarán tus contactos actuales.")
                     .setNegativeButton("Cancelar", null).setPositiveButton("Recuperar") { _, _ ->
                         ejecutar({ repo.recuperar() }) { remotos ->
-                            val almacen = EmergenciaPreferences(this)
-                            val locales = almacen.obtenerContactos().toMutableList()
-                            var nuevos = 0
-                            for (contacto in remotos) {
-                                if (locales.none { it.id == contacto.id || it.telefono == contacto.telefono }) { locales.add(contacto); nuevos++ }
-                            }
-                            almacen.guardarContactos(locales)
+                            val nuevos = repo.combinarContactosRecuperados(remotos)
                             mensaje("Contactos recuperados: $nuevos")
                         }
                     }.show()

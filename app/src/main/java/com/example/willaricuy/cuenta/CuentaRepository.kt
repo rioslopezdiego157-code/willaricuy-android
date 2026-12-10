@@ -56,6 +56,21 @@ class CuentaRepository(private val contexto: Context) {
         (0 until datos.length()).map { ContactoJson.desdeJson(datos.getJSONObject(it)) }
     }
 
+    // La recuperación agrega contactos sin eliminar los existentes del dispositivo.
+    fun combinarContactosRecuperados(remotos: List<ContactoEmergencia>): Int {
+        val almacen = EmergenciaPreferences(contexto)
+        val locales = almacen.obtenerContactos().toMutableList()
+        var nuevos = 0
+        for (contacto in remotos) {
+            if (locales.none { it.id == contacto.id || it.telefono == contacto.telefono }) {
+                locales.add(contacto)
+                nuevos++
+            }
+        }
+        almacen.guardarContactos(locales)
+        return nuevos
+    }
+
     // Si no hay conexión, cierra la sesión local de todos modos.
     fun salir(): Boolean {
         val sesion = sesiones.cuenta() ?: return true
