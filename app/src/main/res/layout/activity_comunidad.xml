@@ -295,7 +295,7 @@
             </LinearLayout>
         </ScrollView>
 
-        <include layout="@layout/barra_navegacion_principal" />
+        <include layout="@layout/pie_navegacion" />
     </LinearLayout>
 
     <include layout="@layout/vista_discreta" />
