@@ -39,10 +39,15 @@ class ProfesionalAyuda(
     val especialidad: String,
     val institucion: String,
     val telefonoContacto: String,
-    val gratuito: Boolean
+    val gratuito: Boolean,
+    val categoria: String = "Psicología",
+    val estadoDisponibilidad: String = "Disponible hoy",
+    val disponibleAhora: Boolean = true,
+    val inicialAvatar: String = "P",
+    val colorAvatar: String = "AZUL"
 ) : RecursoOrientacion(id, nombre, "$especialidad • $institucion"), AccionAyuda {
 
-    override fun obtenerCategoria(): String = "Directorio Profesional"
+    override fun obtenerCategoria(): String = categoria
 
     override fun obtenerResumen(): String {
         val costo: String = if (gratuito) "Servicio Gratuito" else "Consulta Social"

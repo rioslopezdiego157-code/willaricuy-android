@@ -90,4 +90,54 @@
     <string name="emoji_foro">💬</string>
     <string name="emoji_denunciar">📝</string>
     <string name="flecha_derecha">›</string>
+
+    <!-- Pantalla INFORMACIÓN -->
+    <string name="info_profesional_titulo">Ayuda profesional</string>
+    <string name="info_profesional_subtitulo">Psicólogos y consejería</string>
+    <string name="info_denunciar_titulo">Cómo denunciar</string>
+    <string name="info_denunciar_subtitulo">Guía paso a paso</string>
+    <string name="info_linea100_titulo">Línea 100</string>
+    <string name="info_linea100_subtitulo">Atención telefónica gratuita</string>
+    <string name="info_faq_titulo">Preguntas frecuentes</string>
+    <string name="info_faq_subtitulo">Dudas comunes</string>
+    <string name="emoji_profesional">🧑‍⚕️</string>
+    <string name="emoji_clipboard">📋</string>
+    <string name="emoji_telefono">☎️</string>
+    <string name="emoji_pregunta">\?</string>
+
+    <!-- Pantalla DENUNCIAR -->
+    <string name="denunciar_aviso_titulo">Serás redirigido al portal oficial del Estado Peruano para realizar tu denuncia.</string>
+    <string name="denunciar_aviso_prototipo">Este es un prototipo: la redirección real no está activa en esta demostración.</string>
+    <string name="btn_ir_portal_oficial">Ir al portal oficial</string>
+
+    <!-- Pantalla AYUDA PROFESIONAL -->
+    <string name="ayuda_prof_subtitulo">Psicólogos y servicios de apoyo emocional</string>
+    <string name="banner_confidencialidad">Todos estos servicios son gratuitos y confidenciales. Nadie más que tú y el profesional sabrá de qué conversan.</string>
+    <string name="filtro_todos">Todos</string>
+    <string name="filtro_psicologia">Psicología</string>
+    <string name="filtro_legal">Asesoría legal</string>
+    <string name="filtro_social">Trabajo social</string>
+    <string name="btn_contactar_prof">💬 Contactar</string>
+    <string name="emoji_candado">🔒</string>
+
+    <!-- Pantalla CÓMO DENUNCIAR -->
+    <string name="que_hacer_titulo">Qué hacer</string>
+    <string name="btn_anterior">← Anterior</string>
+    <string name="btn_siguiente">Siguiente →</string>
+    <string name="canales_atencion_titulo">Canales de atención</string>
+    <string name="canales_atencion_subtitulo">Existen líneas gratuitas y de atención inmediata a las que puedes acudir.</string>
+    <string name="canal_linea100_titulo">Línea 100</string>
+    <string name="canal_linea100_desc">Servicio telefónico gratuito del MIMP (Ministerio de la Mujer). Brinda contención psicológica, orientación legal y apoyo de emergencia las 24 horas.</string>
+    <string name="canal_chat100_titulo">Chat 100</string>
+    <string name="canal_chat100_desc">Servicio por internet, privado y confidencial, para reportar y recibir orientación en tiempo real (puedes buscarlo en Google como \"Chat 100 MIMP\").</string>
+    <string name="canal_pnp_titulo">Policía Nacional del Perú (105)</string>
+    <string name="canal_pnp_desc">Para emergencias inmediatas o para acudir a la comisaría más cercana a sentar la denuncia.</string>
+    <string name="canal_cem_titulo">Centros Emergencia Mujer (CEM)</string>
+    <string name="canal_cem_desc">Oficinas que brindan asesoría legal y psicológica gratuita para llevar el caso de la denuncia de manera formal. Muchos de ellos atienden dentro de las mismas comisarías.</string>
+    <string name="emoji_auricular">📞</string>
+    <string name="emoji_institucion">🏛️</string>
+
+    <!-- Pantalla LÍNEA 100 -->
+    <string name="linea_100_pantalla_desc">Servicio gratuito y confidencial de orientación y contención emocional frente a situaciones de violencia, disponible las 24 horas.</string>
+    <string name="btn_llamar_ahora_100">📞 Llamar ahora</string>
 </resources>

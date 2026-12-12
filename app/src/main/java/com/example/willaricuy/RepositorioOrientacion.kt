@@ -17,33 +17,128 @@ object RepositorioOrientacion {
     )
 
     val listaProfesionales: List<ProfesionalAyuda> = listOf(
-        ProfesionalAyuda(10, "Dra. Elena Mendoza", "Abogada Penalista (Defensa Pública)", "MINJUSDH", "1884", true),
-        ProfesionalAyuda(11, "Lic. CarlosHuamán", "Psicólogo Clínico de Emergencia", "Línea 100 - MIMP", "100", true),
-        ProfesionalAyuda(12, "Lic. Rosa Quispe", "Trabajadora Social y Acogida", "CEM Lima", "014197260", true),
-        ProfesionalAyuda(13, "Dra. Valeria Torres", "Asesora de Medidas de Protección", "Consultorio Jurídico Popular", "013114400", true)
+        ProfesionalAyuda(
+            id = 10,
+            nombre = "Dra. Lucía Fernández",
+            especialidad = "Psicóloga clínica · Trauma y ansiedad",
+            institucion = "Línea 100 - MIMP",
+            telefonoContacto = "100",
+            gratuito = true,
+            categoria = "Psicología",
+            estadoDisponibilidad = "Disponible hoy · 9:00 – 18:00",
+            disponibleAhora = true,
+            inicialAvatar = "L",
+            colorAvatar = "AZUL"
+        ),
+        ProfesionalAyuda(
+            id = 11,
+            nombre = "Dr. Jorge Ramírez",
+            especialidad = "Terapeuta de crisis · Primeros auxilios emocionales",
+            institucion = "CEM Lima",
+            telefonoContacto = "014197260",
+            gratuito = true,
+            categoria = "Psicología",
+            estadoDisponibilidad = "Disponible ahora",
+            disponibleAhora = true,
+            inicialAvatar = "J",
+            colorAvatar = "SALVIA"
+        ),
+        ProfesionalAyuda(
+            id = 12,
+            nombre = "Dra. Melissa Torres",
+            especialidad = "Consejería emocional · Duelo y autoestima",
+            institucion = "Consultorio de Apoyo",
+            telefonoContacto = "100",
+            gratuito = true,
+            categoria = "Psicología",
+            estadoDisponibilidad = "Vuelve mañana · 10:00 – 14:00",
+            disponibleAhora = false,
+            inicialAvatar = "M",
+            colorAvatar = "CORAL"
+        ),
+        ProfesionalAyuda(
+            id = 13,
+            nombre = "Dra. Elena Mendoza",
+            especialidad = "Abogada penalista · Medidas de protección",
+            institucion = "Defensa Pública - MINJUSDH",
+            telefonoContacto = "1884",
+            gratuito = true,
+            categoria = "Asesoría legal",
+            estadoDisponibilidad = "Disponible hoy · 8:30 – 17:00",
+            disponibleAhora = true,
+            inicialAvatar = "E",
+            colorAvatar = "AZUL"
+        ),
+        ProfesionalAyuda(
+            id = 14,
+            nombre = "Lic. Rosa Quispe",
+            especialidad = "Trabajadora social · Acogida y acompañamiento",
+            institucion = "CEM San Juan de Lurigancho",
+            telefonoContacto = "014582100",
+            gratuito = true,
+            categoria = "Trabajo social",
+            estadoDisponibilidad = "Disponible ahora",
+            disponibleAhora = true,
+            inicialAvatar = "R",
+            colorAvatar = "SALVIA"
+        )
     )
 
     val listaArticulos: List<ArticuloGuia> = listOf(
         // INFORMACIÓN
         ArticuloGuia(20, "¿Qué es la violencia familiar?", "Es cualquier acción u omisión que cause daño físico, psicológico, sexual o económico dentro del entorno familiar o de pareja.", "INFO"),
         ArticuloGuia(21, "Tipos de violencia reconocidos", "1. Física (golpes, empujones)\n2. Psicológica (insultos, humillación, control)\n3. Sexual (acoso o actos sin consentimiento)\n4. Económica (retención de dinero o documentos).", "INFO"),
-        // GUÍA DE DENUNCIA
-        ArticuloGuia(30, "Paso 1: Ponte a salvo y pide ayuda", "Aléjate del agresor si estás en peligro inmediato. Llama gratis al 100 (MIMP) o al 105 (Policía Nacional).", "DENUNCIA", 1),
-        ArticuloGuia(31, "Paso 2: Acude a denunciar (No necesitas abogado)", "Puedes denunciar en cualquier Comisaría, Fiscalía de Familia o Centro Emergencia Mujer (CEM). No es obligatorio tener DNI físico ni huellas visibles.", "DENUNCIA", 2),
-        ArticuloGuia(32, "Paso 3: Solicita Medidas de Protección", "El juzgado debe dictar medidas en un plazo máximo de 24 a 72 horas (alejamiento del agresor, ronda policial, retiro del hogar).", "DENUNCIA", 3),
+        // GUÍA DE DENUNCIA (5 pasos exactos)
+        ArticuloGuia(30, "Ponte a salvo", "Aléjate del agresor de inmediato y busca un lugar con luz, negocios abiertos o gente alrededor.", "DENUNCIA", 1),
+        ArticuloGuia(31, "Pide ayuda", "Identifica a un efectivo de Serenazgo, Policía Nacional o pide apoyo en voz alta a las personas que estén cerca (el apoyo comunitario frena al agresor).", "DENUNCIA", 2),
+        ArticuloGuia(32, "Registra datos", "Si es seguro hacerlo, anota características físicas del agresor, vestimenta, hora exacta y si hubo testigos. Las fotos o videos sirven como prueba.", "DENUNCIA", 3),
+        ArticuloGuia(33, "Denuncia", "El acoso sexual en espacios públicos es un delito en el Perú (Ley N° 30314). Puedes denunciarlo formalmente.", "DENUNCIA", 4),
+        ArticuloGuia(34, "Recibe seguimiento", "Se te brindará un número de caso y contacto para hacer seguimiento.", "DENUNCIA", 5),
         // PREGUNTAS FRECUENTES
-        ArticuloGuia(40, "¿Cuánto cuesta denunciar o pedir ayuda?", "Es 100% GRATUITO en todas las comisarías, CEM, Línea 100 y Defensa Pública.", "FAQ"),
-        ArticuloGuia(41, "¿Qué hago si no tengo mi DNI a la mano?", "Igual deben recibir tu denuncia. La Policía o el CEM verifican tu identidad en el sistema RENIEC.", "FAQ"),
-        ArticuloGuia(42, "¿La Línea 100 funciona las 24 horas?", "Sí, atiende los 7 días de la semana en español, quechua y aimara desde cualquier celular o teléfono fijo.", "FAQ")
+        ArticuloGuia(40, "¿Mis datos están protegidos?", "Sí. Toda tu información se guarda de forma privada y solo se comparte con quien tú decidas.", "FAQ"),
+        ArticuloGuia(41, "¿Puedo usar la app sin crear una cuenta?", "Sí, puedes acceder a todas las funciones de ayuda sin necesidad de iniciar sesión.", "FAQ"),
+        ArticuloGuia(42, "¿Qué pasa si activo una alerta por error?", "Puedes cancelarla en cualquier momento desde la misma pantalla, sin ninguna consecuencia.", "FAQ"),
+        ArticuloGuia(43, "¿Quién ve mis publicaciones en el foro?", "Las publicaciones son anónimas y no muestran tu nombre real ni tu foto.", "FAQ")
     )
+
+    // Filtra los profesionales según el chip seleccionado ("Todos", "Psicología", "Asesoría legal", "Trabajo social")
+    fun filtrarProfesionalesPorCategoria(categoriaSeleccionada: String): List<ProfesionalAyuda> {
+        val resultado = mutableListOf<ProfesionalAyuda>()
+        for (prof in listaProfesionales) {
+            if (categoriaSeleccionada == "Todos" || prof.categoria.equals(categoriaSeleccionada, ignoreCase = true)) {
+                resultado.add(prof)
+            }
+        }
+        return resultado
+    }
+    
+    // Obtiene únicamente los 5 pasos de la guía de denuncia ordenados
+    fun obtenerPasosDenuncia(): List<ArticuloGuia> {
+        val pasos = mutableListOf<ArticuloGuia>()
+        for (articulo in listaArticulos) {
+            if (articulo.tipoSeccion == "DENUNCIA") {
+                pasos.add(articulo)
+            }
+        }
+        return pasos.sortedBy { it.ordenPaso }
+    }
+
+    // Obtiene únicamente las preguntas frecuentes desde el repositorio
+    fun obtenerPreguntasFrecuentes(): List<ArticuloGuia> {
+        val faqs = mutableListOf<ArticuloGuia>()
+        for (articulo in listaArticulos) {
+            if (articulo.tipoSeccion == "FAQ") {
+                faqs.add(articulo)
+            }
+        }
+        return faqs
+    }
 
     // Uso de FOR y CONDICIONALES ANIDADOS para filtrar centros por distrito
     fun filtrarCentrosPorDistrito(distritoSeleccionado: String, solo24Horas: Boolean): List<CentroAyuda> {
         val resultado = mutableListOf<CentroAyuda>()
-        // Bucle FOR
         for (centro in listaCentros) {
             val coincideDistrito: Boolean = distritoSeleccionado == "Todos" || centro.distrito.equals(distritoSeleccionado, ignoreCase = true)
-            // Condicional anidado + Operadores lógicos (&&, !)
             if (coincideDistrito) {
                 if (!solo24Horas || centro.horario24Horas) {
                     resultado.add(centro)
@@ -59,7 +154,7 @@ object RepositorioOrientacion {
         var contador = 0
         while (indice < listaArticulos.size) {
             if (listaArticulos[indice].tipoSeccion == tipo) {
-                contador++ // Operador unario de incremento
+                contador++
             }
             indice++
         }
@@ -69,7 +164,7 @@ object RepositorioOrientacion {
     // Uso de DO-WHILE y CAST SEGURO (toIntOrNull) para validar entradas
     fun generarRespuestaChat(mensajeUsuario: String): String {
         val texto = mensajeUsuario.lowercase().trim()
-        val numeroDetectado: Int? = texto.toIntOrNull() // Safe cast / conversión segura
+        val numeroDetectado: Int? = texto.toIntOrNull() 
 
         // Estructura WHEN
         return when {
@@ -82,7 +177,6 @@ object RepositorioOrientacion {
             numeroDetectado == 4 || texto.contains("psicologo") || texto.contains("abogado") ->
                 "👩‍⚕️ Puedes recibir apoyo psicológico y legal gratuito en el 'Directorio Profesional' o escribiendo al Chat 100 del MIMP."
             else -> {
-                // Demostración de DO-WHILE buscando palabras clave de respaldo
                 val palabrasClave = listOf("ayuda", "miedo", "orientacion")
                 var i = 0
                 var encontrada = false
