@@ -9,6 +9,7 @@ import android.widget.ImageButton
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.example.willaricuy.foro.ForoActivity
 
 class ComunidadActivity : AppCompatActivity() {
     private lateinit var vistaDiscreta: VistaDiscreta
@@ -27,6 +28,10 @@ class ComunidadActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.tituloEncabezado).setText(R.string.comunidad)
         findViewById<Button>(R.id.botonOcultar).setOnClickListener { vistaDiscreta.mostrar() }
         configurarNavegacionPrincipal(PestanaPrincipal.GUIA)
+
+        findViewById<View>(R.id.botonForo).setOnClickListener {
+            startActivity(Intent(this, ForoActivity::class.java))
+        }
 
         // 1. Botón Línea 100 (Marcación directa)
         findViewById<Button>(R.id.botonLlamarLinea100).setOnClickListener {

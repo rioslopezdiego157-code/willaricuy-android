@@ -6,10 +6,11 @@ Aplicación Android de acompañamiento y ayuda ante situaciones de violencia, de
 
 - Inicio con **Emergencia**, **Pedir ayuda** y acceso a la bandeja de alertas. La navegación principal reúne **Inicio**, **Guía** y **Perfil**.
 - Emisión, recepción y cancelación de alertas comunitarias. Los receptores pueden aceptar o rechazar la solicitud y consultar la zona aproximada en el mapa al aceptar.
+- Foro anónimo en **Guía**, con cuenta para publicar y mapa de avisos aprobados por distrito. El equipo revisor recibe la referencia y la foto adjunta.
 - Perfil y configuración de privacidad, notificaciones e idioma, con preferencias guardadas en el teléfono.
 - Opción **Ocultar**, que muestra una vista discreta con fecha y hora.
 
-El proyecto está en desarrollo. La cuenta de usuario sigue pendiente. Para probar las alertas, cada instalación usa su propia credencial y la disponibilidad como receptor se activa desde la bandeja. La aplicación consulta la API del backend, que se conecta a PostgreSQL.
+El proyecto está en desarrollo. Las cuentas del foro son independientes de las alertas. Para probar las alertas, cada instalación usa su propia credencial y la disponibilidad como receptor se activa desde la bandeja. La aplicación consulta la API del backend, que se conecta a PostgreSQL.
 
 ## Tecnologías
 
@@ -31,6 +32,8 @@ Para generar el APK de depuración desde PowerShell con JDK 17 configurado:
 El APK se genera en `app/build/outputs/apk/debug/app-debug.apk`.
 
 Para usar las alertas, configura la URL de la API al compilar. El [README del backend](backend/README.md) explica la conexión a PostgreSQL, la migración, la compilación para el emulador y los avisos con Firebase.
+
+El foro compartido usa la misma `API_COMUNITARIA_URL`. La sección [Foro y revisión de publicaciones](backend/README.md#foro-y-revisión-de-publicaciones) explica cómo revisar los envíos y publicarlos.
 
 ## Estructura
 

@@ -77,6 +77,25 @@
                         android:text="@string/btn_llamar_100" />
                 </LinearLayout>
 
+                <Button
+                    android:id="@+id/botonForo"
+                    style="@style/BotonWillaricuy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/fondo_pill_segura"
+                    android:backgroundTint="@null"
+                    android:drawableStart="@drawable/ic_mensaje"
+                    android:drawableEnd="@drawable/ic_flecha_derecha"
+                    android:drawablePadding="12dp"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:gravity="start|center_vertical"
+                    android:minHeight="56dp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:text="@string/foro_titulo"
+                    android:textSize="16sp" />
+
                 <!-- TARJETA CHAT SIMULADO -->
                 <LinearLayout
                     android:id="@+id/cardChatSimulado"

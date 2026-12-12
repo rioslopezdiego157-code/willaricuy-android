@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { consultas } from './consultas.js';
 import { db } from './db.js';
+import { crearManejadorForo, ErrorForo } from './foro.js';
 import { procesarAvisos } from './notificaciones.js';
 import {
     ErrorApi, guardarParticipacion, actualizarToken, listarAlertas, verAlerta,
@@ -25,7 +26,7 @@ function obtenerCredencial(solicitud) {
     return createHash('sha256').update(coincidencia[1]).digest('hex');
 }
 
-async function leerJson(solicitud) {
+async function leerJson(solicitud, maximo = 4096) {
     if (!/^application\/json(?:\s*;|$)/i.test(solicitud.headers['content-type'] || '')) {
         throw new ErrorApi(415, 'La solicitud debe estar en formato JSON.');
     }
@@ -34,7 +35,7 @@ async function leerJson(solicitud) {
     let longitud = 0;
     for await (const parte of solicitud.iterator({ destroyOnReturn: false })) {
         longitud += parte.length;
-        if (longitud > 4096) {
+        if (longitud > maximo) {
             solicitud.resume();
             throw new ErrorApi(413, 'La solicitud es demasiado grande.');
         }
@@ -66,6 +67,8 @@ function validarToken(token) {
     }
 }
 
+const atenderForo = crearManejadorForo(db, responder, leerJson);
+
 const servidor = createServer({ requestTimeout: 15000 }, async (solicitud, respuesta) => {
     try {
         const url = new URL(solicitud.url, 'http://localhost');
@@ -77,6 +80,8 @@ const servidor = createServer({ requestTimeout: 15000 }, async (solicitud, respu
             const { migracion } = rows[0];
             return responder(respuesta, migracion ? 200 : 503, { baseDatos: true, migracion });
         }
+
+        if (ruta.startsWith('/api/foro/')) return await atenderForo(solicitud, respuesta, ruta);
 
         const credencial = obtenerCredencial(solicitud);
         const comunidad = '/api/comunidad';
@@ -134,7 +139,9 @@ const servidor = createServer({ requestTimeout: 15000 }, async (solicitud, respu
 
         throw new ErrorApi(404, 'No encontramos la ruta solicitada.');
     } catch (error) {
-        if (error instanceof ErrorApi) return responder(respuesta, error.codigo, { mensaje: error.message });
+        if (error instanceof ErrorApi || error instanceof ErrorForo) {
+            return responder(respuesta, error.codigo, { mensaje: error.message });
+        }
 
         console.error('No se pudo procesar una solicitud.', error.code || '');
         return responder(respuesta, 503, { mensaje: 'El servicio no respondió. Intenta nuevamente.' });

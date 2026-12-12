@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo">
+
+    <LinearLayout
+        android:id="@id/contenidoPantalla"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:focusableInTouchMode="true"
+        android:orientation="vertical">
+
+        <include layout="@layout/encabezado" />
+
+        <TextView
+            android:id="@+id/foroInformacion"
+            style="@style/TextoCuerpoChico"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_marginEnd="18dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/fondo_pill_segura"
+            android:padding="12dp"
+            android:text="@string/foro_version_local"
+            android:textColor="@color/texto" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_marginEnd="18dp"
+            android:layout_marginBottom="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.SearchView
+                android:id="@+id/buscarForo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/fondo_fila"
+                android:minHeight="48dp"
+                app:iconifiedByDefault="false"
+                app:queryBackground="@null"
+                app:queryHint="@string/foro_buscar"
+                app:submitBackground="@null" />
+            <ImageButton
+                android:id="@+id/foroAbrirMapa"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/fondo_pill_segura"
+                android:contentDescription="@string/foro_mapa_calor"
+                android:foreground="?attr/selectableItemBackground"
+                android:scaleType="centerInside"
+                android:padding="12dp"
+                android:src="@drawable/ic_pin_mapa" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_marginEnd="18dp"
+            android:layout_marginBottom="8dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/foroFiltroTodos"
+                style="@style/BotonFiltroForo"
+                android:layout_marginEnd="8dp"
+                android:text="@string/foro_todos" />
+
+            <Button
+                android:id="@+id/foroFiltroRecientes"
+                style="@style/BotonFiltroForo"
+                android:text="@string/foro_recientes" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_marginEnd="18dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/foroFiltroDistrito"
+                style="@style/BotonFiltroForo"
+                android:layout_marginEnd="8dp"
+                android:text="@string/foro_mi_distrito" />
+
+            <Button
+                android:id="@+id/foroFiltroPropias"
+                style="@style/BotonFiltroForo"
+                android:text="@string/foro_mis_publicaciones" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/foroCambiarDistrito"
+            style="@style/BotonWillaricuy"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:text="@string/foro_elegir_distrito"
+            android:textColor="@color/turquesa_oscuro"
+            android:visibility="gone" />
+
+        <LinearLayout android:id="@+id/foroAccionesCuenta" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginStart="18dp"
+            android:layout_marginEnd="18dp" android:orientation="horizontal" android:visibility="gone">
+            <Button android:id="@+id/foroAbrirCuenta" style="@style/BotonWillaricuy"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/foro_cuenta" android:textColor="@color/turquesa_oscuro" />
+            <Button android:id="@+id/foroActualizar" style="@style/BotonWillaricuy"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/foro_actualizar" android:textColor="@color/turquesa_oscuro" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/listaForo"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:paddingTop="14dp" />
+
+            <TextView
+                android:id="@+id/foroVacio"
+                style="@style/TextoCuerpo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginStart="22dp"
+                android:layout_marginEnd="22dp"
+                android:accessibilityLiveRegion="polite"
+                android:gravity="center"
+                android:padding="12dp"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <Button
+            android:id="@+id/foroNuevaPublicacion"
+            style="@style/BotonWillaricuy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_marginEnd="18dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/fondo_turquesa"
+            android:backgroundTint="@color/turquesa_oscuro"
+            android:foreground="?attr/selectableItemBackground"
+            android:text="@string/foro_nueva_publicacion"
+            android:textColor="@color/blanco" />
+    </LinearLayout>
+
+    <include layout="@layout/vista_discreta" />
+</FrameLayout>

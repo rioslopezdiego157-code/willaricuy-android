@@ -1,6 +1,7 @@
 .gradle/
 .idea/
 local.properties
+willaricuy.local.properties
 **/build/
 *.iml
 *.apk

@@ -23,6 +23,10 @@
         <activity android:name=".ParticipacionComunitariaActivity" android:exported="false"/>
         <activity android:name=".ChatSimuladoActivity" android:exported="false" android:parentActivityName=".ComunidadActivity"/>
         <activity android:name=".OrientacionActivity" android:exported="false" android:parentActivityName=".ComunidadActivity"/>
+        <activity android:name=".foro.ForoActivity" android:exported="false" android:parentActivityName=".ComunidadActivity" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".foro.CuentaForoActivity" android:exported="false" android:parentActivityName=".foro.ForoActivity" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".foro.PublicarForoActivity" android:exported="false" android:parentActivityName=".foro.ForoActivity" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".foro.MapaForoActivity" android:exported="false" android:parentActivityName=".foro.ForoActivity" android:windowSoftInputMode="adjustResize"/>
         <activity android:name=".ComunidadActivity" android:exported="false" android:parentActivityName=".MainActivity"/>
         <activity android:name=".ConfiguracionActivity" android:exported="false" android:parentActivityName=".MainActivity"/>
         <!-- Módulo 2: Emergencia y Contactos (Juana) -->

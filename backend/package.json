@@ -9,7 +9,8 @@
   "scripts": {
     "start": "node src/servidor.js",
     "db:verificar": "node src/administrar.js verificar",
-    "db:migrar": "node src/administrar.js migrar"
+    "db:migrar": "node src/administrar.js migrar",
+    "foro:revisar": "node src/moderar-foro.js"
   },
   "dependencies": {
     "google-auth-library": "11.4.0",
