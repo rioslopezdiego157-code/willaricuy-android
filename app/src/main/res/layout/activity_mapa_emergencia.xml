@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo">
+
+    <LinearLayout
+        android:id="@+id/contenidoPantalla"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <include layout="@layout/encabezado" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/emg_padding_pantalla">
+
+                <TextView
+                    android:id="@+id/mensajeMapaEmergencia"
+                    style="@style/TextoCuerpo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite" />
+
+                <TextView
+                    android:id="@+id/tituloUbicacionMapa"
+                    style="@style/TextoTitulo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/imagenMapaEmergencia"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/emg_espacio_medio"
+                    android:adjustViewBounds="true"
+                    android:background="@drawable/fondo_fila"
+                    android:clipToOutline="true"
+                    android:scaleType="fitCenter"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/atribucionMapaEmergencia"
+                    style="@style/TextoCuerpoChico"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="end|center_vertical"
+                    android:minHeight="48dp"
+                    android:text="@string/mapa_emergencia_atribucion"
+                    android:textColor="@color/turquesa_oscuro"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/botonMapaExterno"
+                    style="@style/BotonWillaricuy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/emg_espacio_medio"
+                    android:background="@drawable/fondo_turquesa"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:text="@string/mapa_emergencia_mapa_externo"
+                    android:textColor="@color/blanco"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/botonReintentarMapa"
+                    style="@style/BotonWillaricuy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/emg_espacio_pequeno"
+                    android:text="@string/alerta_actualizar"
+                    android:textColor="@color/turquesa_oscuro"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+
+    <include layout="@layout/vista_discreta" />
+</FrameLayout>

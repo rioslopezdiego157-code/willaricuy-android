@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Permisos del Módulo 2 (Emergencia y Contactos). -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+
     <application android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules" android:icon="@drawable/logo_willaricuy" android:label="@string/app_name" android:supportsRtl="true" android:theme="@style/Theme.Willaricuy">
+        <!-- Módulo Orientación y Centros de Ayuda -->
         <activity android:name=".FaqActivity" android:exported="false" android:parentActivityName=".InformacionActivity"/>
         <activity android:name=".Linea100Activity" android:exported="false" android:parentActivityName=".InformacionActivity"/>
         <activity android:name=".ComoDenunciarActivity" android:exported="false" android:parentActivityName=".InformacionActivity"/>
@@ -9,8 +16,34 @@
         <activity android:name=".DenunciarActivity" android:exported="false" android:parentActivityName=".ComunidadActivity"/>
         <activity android:name=".ChatSimuladoActivity" android:exported="false" android:parentActivityName=".ComunidadActivity"/>
         <activity android:name=".OrientacionActivity" android:exported="false" android:parentActivityName=".ComunidadActivity"/>
+
+        <!-- Servicios y pantallas de Alertas / Comunidad -->
+        <meta-data android:name="firebase_messaging_auto_init_enabled" android:value="false"/>
+        <meta-data android:name="firebase_analytics_collection_enabled" android:value="false"/>
+        <service android:name=".alertas.NotificacionesAlertasService" android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
+            </intent-filter>
+        </service>
+        <activity android:name=".AlertaEmitidaActivity" android:exported="false"/>
+        <activity android:name=".AlertaRecibidaActivity" android:exported="false"/>
+        <activity android:name=".MapaEmergenciaActivity" android:exported="false"/>
+        <activity android:name=".ParticipacionComunitariaActivity" android:exported="false"/>
+
+        <!-- Módulo Foro -->
+        <activity android:name=".foro.ForoActivity" android:exported="false" android:parentActivityName=".ComunidadActivity" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".foro.CuentaForoActivity" android:exported="false" android:parentActivityName=".foro.ForoActivity" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".foro.PublicarForoActivity" android:exported="false" android:parentActivityName=".foro.ForoActivity" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".foro.MapaForoActivity" android:exported="false" android:parentActivityName=".foro.ForoActivity" android:windowSoftInputMode="adjustResize"/>
+
+        <!-- Navegación Principal y Módulo 2: Emergencia -->
         <activity android:name=".ComunidadActivity" android:exported="false" android:parentActivityName=".MainActivity"/>
         <activity android:name=".ConfiguracionActivity" android:exported="false" android:parentActivityName=".MainActivity"/>
+        <activity android:name=".EmergenciaMenuActivity" android:exported="false" android:parentActivityName=".MainActivity"/>
+        <activity android:name=".LlamadaEmergenciaActivity" android:exported="false" android:parentActivityName=".EmergenciaMenuActivity" android:launchMode="singleTop"/>
+        <activity android:name=".ContactosEmergenciaActivity" android:exported="false" android:parentActivityName=".EmergenciaMenuActivity"/>
+        <activity android:name=".CompartirUbicacionActivity" android:exported="false" android:parentActivityName=".EmergenciaMenuActivity"/>
+        <activity android:name=".HistorialAlertasActivity" android:exported="false" android:parentActivityName=".EmergenciaMenuActivity"/>
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

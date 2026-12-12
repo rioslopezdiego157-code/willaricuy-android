@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/TarjetaOpcionEmergencia">
+
+    <ImageView
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:background="@drawable/fondo_circulo_turquesa"
+        android:importantForAccessibility="no"
+        android:padding="9dp"
+        android:src="@drawable/ic_campana_blanco" />
+
+    <TextView
+        android:id="@+id/resumenFilaAlerta"
+        style="@style/TextoCuerpo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/emg_espacio_medio"
+        android:layout_marginEnd="@dimen/emg_espacio_pequeno"
+        android:layout_weight="1"
+        android:textColor="@color/texto" />
+
+    <ImageView
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_flecha_derecha" />
+</LinearLayout>

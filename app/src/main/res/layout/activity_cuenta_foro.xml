@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/fondo" android:orientation="vertical">
+
+    <include layout="@layout/encabezado" />
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:focusableInTouchMode="true" android:orientation="vertical" android:padding="18dp">
+
+            <TextView android:id="@+id/foroCuentaInfo" style="@style/TextoCuerpo"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/foro_requiere_cuenta" />
+
+            <LinearLayout android:id="@+id/foroFormularioCuenta" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical">
+                <EditText android:id="@+id/foroCuentaUsuario" style="@style/CampoFormularioEmergencia"
+                    android:layout_width="match_parent" android:hint="@string/foro_usuario"
+                    android:autofillHints="username" android:inputType="textNoSuggestions" android:maxLength="32" />
+                <EditText android:id="@+id/foroCuentaClave" style="@style/CampoFormularioEmergencia"
+                    android:layout_width="match_parent" android:hint="@string/foro_clave"
+                    android:autofillHints="password" android:inputType="textPassword"
+                    android:maxLength="128" android:saveEnabled="false" />
+                <TextView style="@style/TextoCuerpoChico" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                    android:text="@string/foro_cuenta_ayuda" />
+                <Button android:id="@+id/foroIniciarSesion" style="@style/BotonWillaricuy"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:background="@drawable/fondo_turquesa"
+                    android:backgroundTint="@color/turquesa_oscuro" android:text="@string/foro_iniciar_sesion"
+                    android:textColor="@color/blanco" />
+                <Button android:id="@+id/foroRegistrar" style="@style/BotonWillaricuy"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/foro_registrar" />
+            </LinearLayout>
+
+            <Button android:id="@+id/foroCerrarSesion" style="@style/BotonWillaricuy"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:text="@string/foro_cerrar_sesion" />
+
+            <TextView android:id="@+id/foroCuentaEstado" style="@style/TextoCuerpo"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite" android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,6 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Los listeners de Inicio y Perfil se asignan desde las Activities. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="76dp" android:background="@color/blanco" android:orientation="horizontal" android:gravity="center">
-    <TextView android:id="@+id/botonInicio" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:padding="10dp" app:drawableTopCompat="@drawable/ic_inicio" android:drawablePadding="4dp" android:text="@string/inicio" android:textSize="12sp" android:textColor="@color/turquesa_oscuro" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground"/>
-    <TextView android:id="@+id/botonPerfil" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:padding="10dp" app:drawableTopCompat="@drawable/ic_perfil" android:drawablePadding="4dp" android:text="@string/perfil" android:textSize="12sp" android:textColor="@color/texto_secundario" android:clickable="true" android:focusable="true" android:background="?attr/selectableItemBackground"/>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/blanco"
+    android:elevation="2dp"
+    android:minHeight="64dp"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/botonInicio"
+        style="@style/ElementoNavegacionPrincipal"
+        android:text="@string/inicio"
+        app:drawableTopCompat="@drawable/ic_inicio" />
+
+    <TextView
+        android:id="@+id/botonGuia"
+        style="@style/ElementoNavegacionPrincipal"
+        android:text="@string/guia"
+        app:drawableTopCompat="@drawable/ic_guia" />
+
+    <TextView
+        android:id="@+id/botonPerfil"
+        style="@style/ElementoNavegacionPrincipal"
+        android:text="@string/perfil"
+        app:drawableTopCompat="@drawable/ic_perfil" />
+
 </LinearLayout>

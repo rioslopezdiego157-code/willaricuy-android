@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guia">Guía</string>
+    <string name="inicio_alertas_comunitarias">Alertas comunitarias</string>
+    <string name="inicio_emergencia_desc">Llama al 105 para pedir ayuda inmediata.</string>
+    <string name="inicio_pedir_ayuda">PEDIR AYUDA</string>
+    <string name="inicio_pedir_ayuda_desc">Contacta a alguien de confianza, comparte tu ubicación o activa una alerta.</string>
+
+    <style name="TarjetaInicio">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">116dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:padding">18dp</item>
+        <item name="android:elevation">3dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:screenReaderFocusable">true</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:clipToOutline">true</item>
+    </style>
+
+    <style name="TituloTarjetaInicio" parent="TextoTitulo">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/blanco</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <style name="DetalleTarjetaInicio" parent="TextoCuerpo">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:textColor">@color/blanco</item>
+    </style>
+
+    <style name="ElementoNavegacionPrincipal">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:drawablePadding">4dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/color_navegacion_principal</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="drawableTint">@color/color_navegacion_principal</item>
+    </style>
+</resources>

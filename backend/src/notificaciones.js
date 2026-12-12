@@ -1,0 +1,71 @@
+import { GoogleAuth } from 'google-auth-library';
+import { consultas } from './consultas.js';
+import { db } from './db.js';
+
+const firebase = process.env.FIREBASE_PROJECT_ID?.trim();
+const autenticacion = firebase && new GoogleAuth({
+    scopes: ['https://www.googleapis.com/auth/firebase.messaging'],
+});
+
+async function enviarAviso(aviso, acceso) {
+    const segundos = Math.floor((aviso.expira_en.getTime() - Date.now()) / 1000);
+    if (segundos < 1) return { reintentarEn: null };
+
+    const destino = `https://fcm.googleapis.com/v1/projects/${encodeURIComponent(firebase)}/messages:send`;
+    const respuesta = await fetch(destino, {
+        method: 'POST',
+        headers: {
+            Authorization: `Bearer ${acceso}`,
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            message: {
+                token: aviso.token_fcm,
+                // El aviso lleva solo el ID. Android consulta el detalle con su credencial.
+                data: { alertaId: aviso.alerta_id },
+                android: { priority: 'HIGH', ttl: `${segundos}s` },
+            },
+        }),
+        signal: AbortSignal.timeout(8000),
+    });
+
+    if (respuesta.ok) {
+        await respuesta.body?.cancel();
+        return { reintentarEn: null };
+    }
+
+    const cuerpo = await respuesta.json().catch(() => ({}));
+    const sinRegistro = cuerpo.error?.details?.some((dato) => dato.errorCode === 'UNREGISTERED');
+    if (sinRegistro) {
+        await db.query(consultas.retirarTokenVencido, [aviso.receptor_hash, aviso.token_fcm]);
+        return { reintentarEn: 60 };
+    }
+
+    const reintento = respuesta.headers.get('retry-after');
+    const segundosIndicados = reintento && (Number(reintento)
+        || (Date.parse(reintento) - Date.now()) / 1000);
+    const espera = Math.min(3600, Math.max(60, Math.ceil(segundosIndicados || 0), 30 * aviso.intentos_aviso));
+    return { reintentarEn: espera };
+}
+
+// Se puede usar el buzón incluso sin Firebase configurado o si el aviso necesita reintento.
+export async function procesarAvisos() {
+    if (!autenticacion) return;
+
+    const { rows } = await db.query(consultas.reservarAvisos);
+    if (!rows.length) return;
+
+    const acceso = await autenticacion.getAccessToken();
+    if (!acceso) throw new Error('Firebase no devolvió un token de acceso.');
+
+    const resultados = await Promise.allSettled(rows.map(async (aviso) => {
+        const { reintentarEn } = await enviarAviso(aviso, acceso);
+        await db.query(consultas.actualizarAviso, [
+            aviso.alerta_id, aviso.receptor_hash, reintentarEn, aviso.intentos_aviso,
+        ]);
+    }));
+
+    if (resultados.some((resultado) => resultado.status === 'rejected')) {
+        console.error('Quedaron avisos de Firebase pendientes de reintento.');
+    }
+}

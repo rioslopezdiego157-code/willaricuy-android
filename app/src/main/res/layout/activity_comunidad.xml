@@ -22,29 +22,29 @@
             android:paddingBottom="8dp">
 
             <ImageButton
-                    android:id="@+id/botonVolver"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:background="@drawable/fondo_ocultar"
-                    android:contentDescription="@string/volver_inicio"
-                    android:elevation="2dp"
-                    android:src="@drawable/ic_atras" />
+                android:id="@+id/botonVolver"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/fondo_ocultar"
+                android:contentDescription="@string/volver_inicio"
+                android:elevation="2dp"
+                android:src="@drawable/ic_atras" />
 
-                <ImageView
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
-                    android:layout_marginStart="12dp"
-                    android:contentDescription="@string/descripcion_logo"
-                    android:src="@drawable/logo_willaricuy" />
+            <ImageView
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:layout_marginStart="12dp"
+                android:contentDescription="@string/descripcion_logo"
+                android:src="@drawable/logo_willaricuy" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:fontFamily="@font/nunito_extrabold"
-                    android:text="@string/app_name"
-                    android:textColor="@color/texto"
-                    android:textSize="17sp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/nunito_extrabold"
+                android:text="@string/app_name"
+                android:textColor="@color/texto"
+                android:textSize="17sp" />
         </LinearLayout>
 
         <ScrollView
@@ -255,7 +255,7 @@
                         android:importantForAccessibility="no"
                         android:text="@string/emoji_denunciar"
                         android:textSize="26sp" />
-                        
+
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -294,6 +294,8 @@
 
             </LinearLayout>
         </ScrollView>
+
+        <include layout="@layout/barra_navegacion_principal" />
     </LinearLayout>
 
     <include layout="@layout/vista_discreta" />

@@ -23,4 +23,6 @@
     <color name="borde">#ECE7DE</color>
     <color name="icono_inactivo">#7FA69C</color>
     <color name="pantalla_discreta">#111111</color>
+    <!-- Colores propios del Módulo 2 (Emergencia y Contactos). -->
+    <color name="amarillo_favorito">#E8B93C</color>
 </resources>

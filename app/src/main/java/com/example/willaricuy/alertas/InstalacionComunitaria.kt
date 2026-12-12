@@ -1,0 +1,51 @@
+package com.example.willaricuy.alertas
+
+import android.content.Context
+import com.example.willaricuy.BuildConfig
+import java.security.SecureRandom
+import java.util.UUID
+
+internal class InstalacionComunitaria(contexto: Context) {
+    // Guardo la identidad y el estado en el teléfono. La ubicación se envía solo al usar la función.
+    private val preferencias = contexto.getSharedPreferences(
+        "alertas_comunitarias_${BuildConfig.API_COMUNITARIA_URL.hashCode()}", Context.MODE_PRIVATE
+    )
+
+    fun token(): String = synchronized(InstalacionComunitaria::class.java) {
+        preferencias.getString("token", null) ?: crearToken()
+    }
+
+    private fun crearToken(): String {
+        val bytes = ByteArray(32).apply { SecureRandom().nextBytes(this) }
+        val token = bytes.joinToString("") { "%02x".format(it.toInt() and 0xff) }
+        // Debo conservar el mismo token aunque la app se cierre durante la primera solicitud.
+        check(preferencias.edit().putString("token", token).commit())
+        return token
+    }
+
+    fun participacionVigente(): Boolean =
+        preferencias.getLong("participacionHasta", 0L) > System.currentTimeMillis()
+
+    fun guardarParticipacion(hasta: Long) {
+        preferencias.edit().putLong("participacionHasta", hasta).apply()
+    }
+
+    fun solicitudPendiente(): String {
+        val ahora = System.currentTimeMillis()
+        val id = preferencias.getString("idSolicitud", null)
+        if (id != null && ahora - preferencias.getLong("fechaSolicitud", 0L) in 0..VIGENCIA_SOLICITUD_MS) {
+            return id
+        }
+        val nuevo = UUID.randomUUID().toString()
+        check(preferencias.edit().putString("idSolicitud", nuevo).putLong("fechaSolicitud", ahora).commit())
+        return nuevo
+    }
+
+    fun cerrarSolicitud() {
+        preferencias.edit().remove("idSolicitud").remove("fechaSolicitud").apply()
+    }
+
+    companion object {
+        private const val VIGENCIA_SOLICITUD_MS = 3_600_000L
+    }
+}

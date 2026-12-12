@@ -1,14 +1,12 @@
 package com.example.willaricuy
 
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.ImageButton
-import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.example.willaricuy.foro.ForoActivity
 
 class ComunidadActivity : AppCompatActivity() {
     private lateinit var vistaDiscreta: VistaDiscreta
@@ -21,18 +19,19 @@ class ComunidadActivity : AppCompatActivity() {
 
         findViewById<ImageButton>(R.id.botonVolver).setOnClickListener { finish() }
         findViewById<Button>(R.id.botonOcultar).setOnClickListener { vistaDiscreta.mostrar() }
+        configurarNavegacionPrincipal(PestanaPrincipal.GUIA)
 
-        // 1. Tarjeta INFORMACIÓN -> Abre la pantalla InformacionActivity con las 4 opciones
+        // 1. Tarjeta INFORMACIÓN -> Abre InformacionActivity (4 tarjetas)
         findViewById<View>(R.id.cardInformacion).setOnClickListener {
             startActivity(Intent(this, InformacionActivity::class.java))
         }
 
-        // 2. Tarjeta FORO -> Abre el Chat Simulado / Comunidad anónima
+        // 2. Tarjeta FORO -> Abre el Foro comunitario
         findViewById<View>(R.id.cardForo).setOnClickListener {
-            startActivity(Intent(this, ChatSimuladoActivity::class.java))
+            startActivity(Intent(this, ForoActivity::class.java))
         }
 
-        // 3. Tarjeta DENUNCIAR -> Abre la pantalla dedicada DenunciarActivity
+        // 3. Tarjeta DENUNCIAR -> Abre DenunciarActivity (Portal oficial)
         findViewById<View>(R.id.cardDenunciar).setOnClickListener {
             startActivity(Intent(this, DenunciarActivity::class.java))
         }

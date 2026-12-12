@@ -127,7 +127,7 @@
                     style="@style/BotonWillaricuy"
                     android:layout_width="match_parent"
                     android:layout_height="54dp"
-                    android:background="@drawable/fondo_boton_coral"
+                    android:background="@drawable/fondo_cta_emergencia"
                     android:backgroundTint="@null"
                     android:elevation="3dp"
                     android:text="@string/btn_llamar_ahora_100"
