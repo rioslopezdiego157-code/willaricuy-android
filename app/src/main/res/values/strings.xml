@@ -76,4 +76,18 @@
     <string name="solo_24_horas">Mostrar solo atención 24 horas</string>
     <string name="hint_chat">Escribe tu consulta o un número (1-4)...</string>
     <string name="enviar">Enviar</string>
+
+    <!-- Pantalla GUÍA Y COMUNIDAD -->
+    <string name="recursos_titulo">GUÍA Y COMUNIDAD</string>
+    <string name="recursos_subtitulo">Encuentra información y recursos para sentirte acompañado(a).</string>
+    <string name="tarjeta_info_titulo">Información</string>
+    <string name="tarjeta_info_subtitulo">Recursos y guías de apoyo</string>
+    <string name="tarjeta_foro_titulo">Foro</string>
+    <string name="tarjeta_foro_subtitulo">Comunidad de apoyo anónima</string>
+    <string name="tarjeta_denunciar_titulo">Denunciar</string>
+    <string name="tarjeta_denunciar_subtitulo">Portal oficial del Estado</string>
+    <string name="emoji_libros">📚</string>
+    <string name="emoji_foro">💬</string>
+    <string name="emoji_denunciar">📝</string>
+    <string name="flecha_derecha">›</string>
 </resources>

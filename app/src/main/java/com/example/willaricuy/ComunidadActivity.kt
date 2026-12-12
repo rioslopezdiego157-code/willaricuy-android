@@ -9,7 +9,7 @@ import android.widget.ImageButton
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
+// import androidx.core.content.ContextCompat
 
 class ComunidadActivity : AppCompatActivity() {
     private lateinit var vistaDiscreta: VistaDiscreta
@@ -20,74 +20,75 @@ class ComunidadActivity : AppCompatActivity() {
 
         vistaDiscreta = VistaDiscreta(this)
 
-        // Encabezado y navegación
-        findViewById<ImageButton>(R.id.botonVolver).apply {
-            visibility = View.VISIBLE
-            setOnClickListener { finish() }
-        }
-        findViewById<TextView>(R.id.tituloEncabezado).setText(R.string.comunidad)
+        findViewById<ImageButton>(R.id.botonVolver).setOnClickListener { finish() }
         findViewById<Button>(R.id.botonOcultar).setOnClickListener { vistaDiscreta.mostrar() }
-        findViewById<TextView>(R.id.botonInicio).setOnClickListener { finish() }
-        findViewById<TextView>(R.id.botonPerfil).setOnClickListener {
-            startActivity(Intent(this, ConfiguracionActivity::class.java))
-        }
-        findViewById<TextView>(R.id.botonInicio).setTextColor(ContextCompat.getColor(this, R.color.turquesa_oscuro))
 
-        // 1. Botón Línea 100 (Marcación directa)
-        findViewById<Button>(R.id.botonLlamarLinea100).setOnClickListener {
-            val intentLlamada = Intent(Intent.ACTION_DIAL, Uri.parse("tel:${RepositorioOrientacion.NUMERO_LINEA_100}"))
-            startActivity(intentLlamada)
+        // 1. Tarjeta INFORMACIÓN -> Despliega tus sub-pantallas de orientación y centros
+        findViewById<View>(R.id.cardInformacion).setOnClickListener {
+            mostrarMenuInformacion()
         }
 
-        // 2. Chat Simulado
-        findViewById<View>(R.id.cardChatSimulado).setOnClickListener {
+        // 2. Tarjeta FORO -> Abre el Chat Simulado / Comunidad anónima
+        findViewById<View>(R.id.cardForo).setOnClickListener {
             startActivity(Intent(this, ChatSimuladoActivity::class.java))
         }
 
-        // 3. Secciones dinámicas en OrientacionActivity
-        findViewById<View>(R.id.cardInformacion).setOnClickListener { abrirSeccion("INFO") }
-        findViewById<View>(R.id.cardGuiaDenuncia).setOnClickListener { abrirSeccion("DENUNCIA") }
-        findViewById<View>(R.id.cardFaq).setOnClickListener { abrirSeccion("FAQ") }
-        findViewById<View>(R.id.cardDirectorio).setOnClickListener { abrirSeccion("DIRECTORIO") }
-        findViewById<View>(R.id.cardCentrosDistrito).setOnClickListener { abrirSeccion("CENTROS") }
-
-        // 4. Redirección Externa (Enlaces oficiales MIMP / Chat 100)
-        findViewById<View>(R.id.cardRedireccionExterna).setOnClickListener {
-            mostrarDialogoRedireccionExterna()
+        // 3. Tarjeta DENUNCIAR -> Guía de denuncia o redirección al Portal oficial del Estado
+        findViewById<View>(R.id.cardDenunciar).setOnClickListener {
+            mostrarMenuDenunciar()
         }
 
         if (savedInstanceState?.getBoolean("pantallaOculta") == true) vistaDiscreta.mostrar()
     }
 
-    private fun abrirSeccion(modo: String) {
-        val intent = Intent(this, OrientacionActivity::class.java)
-        intent.putExtra("MODO_ORIENTACION", modo)
-        startActivity(intent)
-    }
-
-    private fun mostrarDialogoRedireccionExterna() {
+    private fun mostrarMenuInformacion() {
         val opciones = arrayOf(
-            "Chat 100 Oficial (Web MIMP)",
-            "Portal Ministerio de la Mujer (MIMP)",
-            "Llamar a Central Policial (105)"
+            "Información sobre violencia",
+            "Preguntas frecuentes (FAQ)",
+            "Directorio profesional",
+            "Centros por distrito (sin GPS)",
+            "Llamar gratis a la Línea 100"
         )
         AlertDialog.Builder(this)
-            .setTitle(R.string.opcion_externa)
+            .setTitle(R.string.tarjeta_info_titulo)
             .setItems(opciones) { _, indice ->
-                // Uso de WHEN para redirección externa
                 when (indice) {
-                    0 -> abrirNavegador(RepositorioOrientacion.URL_CHAT_100)
-                    1 -> abrirNavegador(RepositorioOrientacion.URL_MIMP)
-                    2 -> startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:105")))
+                    0 -> abrirSeccion("INFO")
+                    1 -> abrirSeccion("FAQ")
+                    2 -> abrirSeccion("DIRECTORIO")
+                    3 -> abrirSeccion("CENTROS")
+                    4 -> startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:${RepositorioOrientacion.NUMERO_LINEA_100}")))
                 }
             }
             .setNegativeButton(R.string.cancelar, null)
             .show()
     }
 
-    private fun abrirNavegador(url: String) {
-        val intentWeb = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-        startActivity(intentWeb)
+    private fun mostrarMenuDenunciar() {
+        val opciones = arrayOf(
+            "Ver guía paso a paso para denunciar",
+            "Abrir Chat 100 Oficial (Web MIMP)",
+            "Ir al Portal oficial del Estado (MIMP)",
+            "Llamar a Central Policial (105)"
+        )
+        AlertDialog.Builder(this)
+            .setTitle(R.string.tarjeta_denunciar_titulo)
+            .setItems(opciones) { _, indice ->
+                when (indice) {
+                    0 -> abrirSeccion("DENUNCIA")
+                    1 -> startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(RepositorioOrientacion.URL_CHAT_100)))
+                    2 -> startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(RepositorioOrientacion.URL_MIMP)))
+                    3 -> startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:105")))
+                }
+            }
+            .setNegativeButton(R.string.cancelar, null)
+            .show()
+    }
+
+    private fun abrirSeccion(modo: String) {
+        val intent = Intent(this, OrientacionActivity::class.java)
+        intent.putExtra("MODO_ORIENTACION", modo)
+        startActivity(intent)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
