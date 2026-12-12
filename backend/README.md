@@ -30,6 +30,8 @@ Desde la raíz de Android, esta compilación de depuración conecta el emulador 
 .\gradlew.bat assembleDebug -PAPI_COMUNITARIA_URL=http://10.0.2.2:3000
 ```
 
+Para usar **Run** desde Android Studio con el mismo servidor, crea `willaricuy.local.properties` en la raíz del proyecto y agrega `API_COMUNITARIA_URL=http://10.0.2.2:3000`. Ajusta el puerto al que usa tu backend. Git ignora ese archivo. La opción `-PAPI_COMUNITARIA_URL` y la variable de entorno tienen prioridad sobre el archivo local.
+
 Con un teléfono conectado por ADB, usa `adb reverse tcp:3000 tcp:3000` y compila con `-PAPI_COMUNITARIA_URL=http://127.0.0.1:3000`. Para instalar la app fuera de ese entorno, publica la API detrás de un proxy HTTPS y compila con la URL pública HTTPS. Para probar entre dos instalaciones, habilita la recepción en una y emite una alerta desde la otra, con ambas ubicaciones dentro del radio de 1 km.
 
 ## Activar los avisos FCM
@@ -39,6 +41,22 @@ Con un teléfono conectado por ADB, usa `adb reverse tcp:3000 tcp:3000` y compil
 3. Reinicia el backend, instala la app, concede permiso para avisos y activa la recepción. Para recibir avisos por FCM, el dispositivo tiene que poder conectarse a Google Play Services.
 
 La bandeja funciona con la API aunque no se haya configurado Firebase o se retrase un aviso. El aviso lleva un ID y la app consulta el estado al abrirlo.
+
+## Foro y revisión de publicaciones
+
+`db:migrar` aplica también [002_foro_comunitario.sql](sql/002_foro_comunitario.sql). Android usa la misma `API_COMUNITARIA_URL` y abre el foro desde **Guía**. La lectura y el mapa están disponibles para visitantes. Para publicar se crea una cuenta del foro con nombre de usuario y contraseña. El autor puede consultar el estado en **Mis publicaciones**.
+
+Desde `backend`, el equipo revisor usa la conexión privada a PostgreSQL para ver los envíos y decidir qué texto se publica.
+
+```powershell
+npm.cmd run foro:revisar -- pendientes
+npm.cmd run foro:revisar -- ver <id>
+npm.cmd run foro:revisar -- foto <id> evidencia.jpg
+npm.cmd run foro:revisar -- aprobar <id> texto-publico.txt
+npm.cmd run foro:revisar -- rechazar <id>
+```
+
+Para publicar el relato tal como se envió, omite `texto-publico.txt` al aprobar. Revisa que el texto público no identifique a personas ni revele direcciones. La referencia del lugar y la foto se guardan para el equipo revisor y quedan fuera de la API pública. El mapa agrupa por distrito los avisos comunitarios aprobados. La etiqueta de aviso describe lo reportado por la comunidad.
 
 ## Dónde está cada parte
 

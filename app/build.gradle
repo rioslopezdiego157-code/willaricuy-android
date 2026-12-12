@@ -9,8 +9,17 @@ if (file('google-services.json').isFile()) {
     apply plugin: 'com.google.gms.google-services'
 }
 
+def apiComunitariaLocal = providers.fileContents(
+    rootProject.layout.projectDirectory.file('willaricuy.local.properties')
+).asText.map { contenido ->
+    def propiedades = new Properties()
+    propiedades.load(new StringReader(contenido))
+    propiedades.getProperty('API_COMUNITARIA_URL', '')
+}
 def apiComunitaria = providers.gradleProperty('API_COMUNITARIA_URL')
-    .orElse(providers.environmentVariable('API_COMUNITARIA_URL')).getOrElse('').trim()
+    .orElse(providers.environmentVariable('API_COMUNITARIA_URL'))
+    .orElse(apiComunitariaLocal)
+    .getOrElse('').trim()
 def urlComunitaria = apiComunitaria ? new URI(apiComunitaria) : null
 def esApiSegura = urlComunitaria?.scheme == 'https' && urlComunitaria?.host &&
     !urlComunitaria.rawUserInfo && urlComunitaria.rawQuery == null && urlComunitaria.rawFragment == null

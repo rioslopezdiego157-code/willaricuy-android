@@ -61,7 +61,7 @@ class ApiClient(
         try {
             conexion.requestMethod = metodo
             // Las solicitudes autenticadas de la API no se reenvían a otros destinos.
-            if (token != null) {
+            if (token != null || cuerpo != null) {
                 conexion.instanceFollowRedirects = false
                 conexion.useCaches = false
             }
