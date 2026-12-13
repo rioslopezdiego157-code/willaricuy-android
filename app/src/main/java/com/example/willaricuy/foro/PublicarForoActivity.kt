@@ -1,6 +1,5 @@
 package com.example.willaricuy.foro
 
-import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -43,6 +42,7 @@ class PublicarForoActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (foro.usuario == null) { finish(); return }
         setContentView(R.layout.activity_publicar_foro)
         configurarTituloForo(R.string.foro_nueva_publicacion)
         idSolicitud = savedInstanceState?.getString("idSolicitud") ?: UUID.randomUUID().toString()
@@ -88,6 +88,7 @@ class PublicarForoActivity : AppCompatActivity() {
                 enviar.isEnabled = true
                 estado.visibility = View.GONE
             }.onFailure {
+                if (it is ErrorForo && it.codigo == 401) { finish(); return@ejecutar }
                 mostrarEstado(it.mensajeForo(this))
                 reintentar.visibility = View.VISIBLE
             }
@@ -125,9 +126,7 @@ class PublicarForoActivity : AppCompatActivity() {
                 finish()
             }.onFailure {
                 mostrarEstado(it.mensajeForo(this))
-                if (it is ErrorForo && it.codigo == 401) {
-                    startActivity(Intent(this, CuentaForoActivity::class.java))
-                }
+                if (it is ErrorForo && it.codigo == 401) finish()
             }
         }
     }
@@ -175,8 +174,14 @@ class PublicarForoActivity : AppCompatActivity() {
         estado.visibility = View.VISIBLE
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (foro.usuario == null) finish()
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
+        if (!::distrito.isInitialized) return
         outState.putString("idSolicitud", idSolicitud)
         outState.putString("foto", foto?.toString())
         outState.putString("distrito", distritos.getOrNull(distrito.selectedItemPosition - 1)?.id ?: distritoInicial)

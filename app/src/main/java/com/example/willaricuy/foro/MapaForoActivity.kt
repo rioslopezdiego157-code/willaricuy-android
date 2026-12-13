@@ -25,6 +25,7 @@ class MapaForoActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (foro.usuario == null) { finish(); return }
         setContentView(R.layout.activity_mapa_foro)
         configurarTituloForo(R.string.foro_mapa_calor)
         mapa = findViewById(R.id.foroMapaDistritos)
@@ -67,6 +68,7 @@ class MapaForoActivity : AppCompatActivity() {
                 cargado = true
                 mostrarDistritos()
             }.onFailure {
+                if (it is ErrorForo && it.codigo == 401) { finish(); return@ejecutar }
                 estado.text = it.mensajeForo(this)
                 actualizar.visibility = View.VISIBLE
             }
@@ -100,8 +102,14 @@ class MapaForoActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (foro.usuario == null) finish()
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
+        if (!::buscador.isInitialized) return
         outState.putString("seleccionado", seleccionado)
         outState.putString("consulta", buscador.query.toString())
     }

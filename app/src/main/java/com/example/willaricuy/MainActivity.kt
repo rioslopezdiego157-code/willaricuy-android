@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
+import com.example.willaricuy.cuenta.ConfiguracionInicialActivity
 
 // Inicio reúne las dos formas de pedir ayuda y el acceso a los avisos.
 class MainActivity : AppCompatActivity() {
@@ -19,6 +20,9 @@ class MainActivity : AppCompatActivity() {
 
         if (savedInstanceState?.getBoolean("pantallaOculta") == true) {
             vistaDiscreta.mostrar()
+        } else if (savedInstanceState == null && intent.action == Intent.ACTION_MAIN &&
+            intent.hasCategory(Intent.CATEGORY_LAUNCHER) && !ConfiguracionInicialActivity.completada(this)) {
+            startActivity(Intent(this, ConfiguracionInicialActivity::class.java))
         }
     }
 

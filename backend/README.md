@@ -44,7 +44,7 @@ La bandeja funciona con la API aunque no se haya configurado Firebase o se retra
 
 ## Foro y revisión de publicaciones
 
-`db:migrar` aplica también [002_foro_comunitario.sql](sql/002_foro_comunitario.sql). Android usa la misma `API_COMUNITARIA_URL` y abre el foro desde **Guía**. La lectura y el mapa están disponibles para visitantes. Para publicar se crea una cuenta del foro con nombre de usuario y contraseña. El autor puede consultar el estado en **Mis publicaciones**.
+`db:migrar` aplica también [002_foro_comunitario.sql](sql/002_foro_comunitario.sql). Android usa la misma `API_COMUNITARIA_URL` y abre el foro desde **Guía**. La lectura, el mapa y la publicación requieren la misma cuenta general que se usa en Perfil. No hay un registro separado para el foro. El autor puede consultar el estado en **Mis publicaciones**.
 
 Desde `backend`, el equipo revisor usa la conexión privada a PostgreSQL para ver los envíos y decidir qué texto se publica.
 
@@ -66,4 +66,38 @@ Para publicar el relato tal como se envió, omite `texto-publico.txt` al aprobar
 - [notificaciones.js](src/notificaciones.js) toma los avisos pendientes, llama a Firebase y programa reintentos.
 - [db.js](src/db.js) lee la configuración y abre las conexiones a PostgreSQL.
 
-El prototipo identifica cada instalación con una credencial aleatoria. La base guarda el resumen de esa credencial. La cuenta del usuario se podrá integrar cuando esté listo el módulo de autenticación. La participación necesita actualizar su posición cada 15 minutos. Una alerta vence en una hora o al cancelarla. El emisor ve la ubicación que compartió. Quien acepta ve una ubicación aproximada. El proceso de limpieza elimina coordenadas vencidas y retira el registro de la alerta 24 horas después de finalizar.
+El prototipo identifica cada instalación con una credencial aleatoria. La base guarda el resumen de esa credencial. La sesión general se utiliza para el foro y perfil; las alertas siguen usando la credencial por instalación. La participación necesita actualizar su posición cada 15 minutos. Una alerta vence en una hora o al cancelarla. El emisor ve la ubicación que compartió. Quien acepta ve una ubicación aproximada. El proceso de limpieza elimina coordenadas vencidas y retira el registro de la alerta 24 horas después de finalizar.
+
+
+## Módulo de cuenta y privacidad
+
+La migración [003_cuenta_privacidad.sql](sql/003_cuenta_privacidad.sql) crea el esquema independiente `willaricuy_cuenta` (usuario, sesión y respaldo de contactos). [004_foro_cuenta_unica.sql](sql/004_foro_cuenta_unica.sql) permite que las publicaciones nuevas pertenezcan a esa cuenta. `npm.cmd run db:migrar` ejecuta las cuatro migraciones en orden; usar primero una base de pruebas con datos ficticios. No modifica las tablas de alertas comunitarias. Nunca introducir las credenciales de PostgreSQL en Android o Git.
+
+La cuenta usa alias, correo y contraseña (10–128 caracteres); el servidor deriva la clave con scrypt y genera tokens aleatorios de siete días, guardando solamente su hash. La sesión de cuenta es distinta de la credencial de instalación comunitaria. Se usan consultas parametrizadas. Pruebas unitarias: `npm.cmd test`. La verificación del correo, recuperación de contraseña y límites distribuidos de peticiones quedan pendientes para producción.
+
+Rutas:
+- POST /api/auth/registro (alias, correo, clave, respaldoContactos)
+- POST /api/auth/login (correo, clave)
+- POST /api/auth/logout
+- GET /api/usuarios/me
+- PUT /api/usuarios/me (alias)
+- PUT /api/usuarios/preferencias (respaldoContactos)
+- POST /v1/contactos/respaldo (usuarioId, contactos)
+- GET /v1/contactos/respaldo
+
+Salvo registro/login, requieren Authorization: Bearer <token de cuenta>. Revocar el consentimiento elimina la copia remota en la misma transacción. El respaldo es opcional, una instantánea de contactos (nombre, teléfono, favorito e identificador), no incluye ubicación ni historial.
+
+### Prueba Android
+
+Compilar desde la raíz con la URL de la API local para el emulador:
+```powershell
+.\gradlew.bat :app:installDebug -PAPI_COMUNITARIA_URL=http://10.0.2.2:3000
+```
+
+Desde Perfil, crear cuenta de prueba con un alias y correo ficticios, comprobar login, edición, persistencia, cierre, respaldo y PIN. El PIN protege perfil y retorno de la vista discreta (Android 6+); no bloquea el acceso de emergencia en Inicio. En Android 5 la sesión registrada se conserva solo en memoria; en Android 6+ se cifra con Android Keystore si está disponible. La vista discreta es una protección visual, no oculta la aplicación del sistema ni garantiza seguridad contra acceso al dispositivo.
+
+No usar información real de personas en las pruebas. El servidor debe usar HTTPS fuera de depuración local. El módulo actual no sustituye una auditoría de seguridad, ni pruebas de entrega real de alertas. El foro consulta SesionManager y autentica cada solicitud en el servidor. Las publicaciones antiguas siguen en la base; las aprobadas son visibles para las cuentas nuevas, pero las pendientes antiguas no pueden asociarse automáticamente a un correo nuevo. Las rutas de registro/login antiguas del foro quedan deshabilitadas. Los comentarios y abrazos del prototipo siguen siendo locales; no se ha implementado sincronización de esas interacciones.
+
+### Verificación de la integración
+
+Con una base de pruebas, ejecutar `npm.cmd run db:verificar`, `npm.cmd run db:migrar`, volver a verificar y reiniciar el backend. Confirmar que las cuatro migraciones están instaladas. En el emulador, comprobar registro, perfil y entrada al foro con la misma cuenta, que una publicación pendiente solo aparezca a su autora, mapa con sesión y denegación de acceso al cerrar sesión; emergencia y orientación deben seguir disponibles sin cuenta.
