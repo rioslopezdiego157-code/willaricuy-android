@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Bottom Sheet de alta/edición: ingreso manual + botón "Elegir de mi agenda" (PickContact). -->
+<!-- Bottom Sheet de alta/edición: ingreso manual o selección puntual de un número. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -51,7 +51,7 @@
         style="@style/CampoFormularioEmergencia"
         android:hint="@string/hint_telefono_contacto"
         android:inputType="phone"
-        android:maxLength="15" />
+        android:maxLength="16" />
 
     <TextView
         android:id="@+id/textoErrorFormulario"

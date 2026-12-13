@@ -8,9 +8,44 @@
                 <TextView style="@style/TextoCuerpo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="20dp" android:text="La cuenta es opcional. Puedes volver y utilizar emergencia sin registrarte."/>
                 <EditText android:id="@+id/cuentaAlias" style="@style/CampoFormularioEmergencia" android:hint="Alias (no necesitas tu nombre real)" android:inputType="textPersonName" android:maxLength="40"/>
                 <EditText android:id="@+id/cuentaCorreo" style="@style/CampoFormularioEmergencia" android:hint="Correo electrónico" android:inputType="textEmailAddress" android:maxLength="254"/>
-                <EditText android:id="@+id/cuentaClave" style="@style/CampoFormularioEmergencia" android:hint="Contraseña (mínimo 10 caracteres)" android:inputType="textPassword" android:maxLength="128" android:saveEnabled="false"/>
-                <EditText android:id="@+id/cuentaConfirmar" style="@style/CampoFormularioEmergencia" android:hint="Confirmar contraseña" android:inputType="textPassword" android:maxLength="128" android:saveEnabled="false"/>
+                <LinearLayout android:id="@+id/cuentaClaveFila"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp" android:orientation="horizontal"
+                    android:gravity="center_vertical" android:background="@drawable/fondo_fila">
+                    <EditText android:id="@+id/cuentaClave" style="@style/CampoFormularioEmergencia"
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_marginTop="0dp"
+                        android:background="@null" android:hint="@string/cuenta_clave_hint"
+                        android:inputType="textPassword" android:maxLength="128" android:saveEnabled="false"/>
+                    <ImageButton android:id="@+id/cuentaMostrarClave"
+                        android:layout_width="48dp" android:layout_height="48dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:src="@drawable/ic_cuenta_ojo" android:tint="@color/turquesa_oscuro"
+                        android:contentDescription="@string/cuenta_mostrar_clave"/>
+                </LinearLayout>
+                <TextView android:id="@+id/cuentaClaveAyuda" style="@style/TextoCuerpo"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp" android:layout_marginTop="4dp"
+                    android:text="@string/cuenta_clave_longitud" android:textSize="13sp"
+                    android:textColor="@color/texto_secundario"/>
+                <LinearLayout android:id="@+id/cuentaConfirmarFila"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp" android:orientation="horizontal"
+                    android:gravity="center_vertical" android:background="@drawable/fondo_fila">
+                    <EditText android:id="@+id/cuentaConfirmar" style="@style/CampoFormularioEmergencia"
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_marginTop="0dp"
+                        android:background="@null" android:hint="@string/cuenta_confirmar_hint"
+                        android:inputType="textPassword" android:maxLength="128" android:saveEnabled="false"/>
+                    <ImageButton android:id="@+id/cuentaMostrarConfirmar"
+                        android:layout_width="48dp" android:layout_height="48dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:src="@drawable/ic_cuenta_ojo" android:tint="@color/turquesa_oscuro"
+                        android:contentDescription="@string/cuenta_mostrar_clave"/>
+                </LinearLayout>
                 <CheckBox android:id="@+id/cuentaRespaldo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Autorizo almacenar una copia de los contactos de emergencia en el servidor. Puedo revocarlo desde Perfil." android:checked="false"/>
+                <TextView android:id="@+id/cuentaError" style="@style/TextoCuerpo"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:textColor="@color/coral_oscuro"
+                    android:accessibilityLiveRegion="polite" android:visibility="gone"/>
                 <Button android:id="@+id/cuentaAceptar" style="@style/BotonWillaricuy" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:background="@drawable/fondo_turquesa" android:backgroundTint="@null" android:textColor="@color/blanco" android:text="Continuar"/>
                 <Button android:id="@+id/cuentaAlternar" style="@style/BotonWillaricuy" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ya tengo una cuenta"/>
             </LinearLayout>
@@ -18,3 +53,4 @@
     </LinearLayout>
     <include layout="@layout/vista_discreta"/>
 </FrameLayout>
+

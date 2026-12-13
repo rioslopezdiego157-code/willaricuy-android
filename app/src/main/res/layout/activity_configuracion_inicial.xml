@@ -32,6 +32,7 @@
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/fondo_fila" android:padding="16dp" android:layout_marginTop="12dp">
                         <TextView android:id="@+id/inicialCantidad" style="@style/TextoTitulo" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="18sp" android:textColor="@color/turquesa_oscuro"/>
                         <Button android:id="@+id/inicialGestionarContactos" style="@style/BotonWillaricuy" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/fondo_turquesa" android:backgroundTint="@null" android:textColor="@color/blanco" android:text="@string/inicial_gestionar_contactos"/>
+                        <Button android:id="@+id/inicialElegirAgenda" style="@style/BotonWillaricuy" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/fondo_boton_detener" android:backgroundTint="@null" android:textColor="@color/turquesa_oscuro" android:text="@string/elegir_de_agenda"/>
                     </LinearLayout>
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/fondo_fila" android:padding="16dp" android:layout_marginTop="12dp">
                         <TextView android:id="@+id/inicialEstadoCopia" style="@style/TextoCuerpo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:text="@string/inicial_copia_invitado"/>
@@ -68,3 +69,4 @@
     </LinearLayout>
     <include layout="@layout/vista_discreta"/>
 </FrameLayout>
+

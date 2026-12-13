@@ -1,8 +1,9 @@
 package com.example.willaricuy
 
 import android.app.Dialog
-import android.content.ContentUris
-import android.database.Cursor
+import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.provider.ContactsContract
@@ -12,6 +13,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -25,7 +27,7 @@ import com.example.willaricuy.emergencia.FabricaEmergencia
 import com.example.willaricuy.emergencia.integracion.QuickEscapeNavigator
 
 // CRUD local de contactos de confianza: alta manual, edición, favorito, eliminación
-// y selección puntual desde la agenda del celular mediante PickContact.
+// y selección puntual del número elegido desde la agenda del celular.
 class ContactosEmergenciaActivity : AppCompatActivity() {
     private lateinit var quickEscape: QuickEscapeNavigator
     private lateinit var contactoRepository: ContactoRepository
@@ -36,16 +38,33 @@ class ContactosEmergenciaActivity : AppCompatActivity() {
     private var campoNombreDialogo: EditText? = null
     private var campoTelefonoDialogo: EditText? = null
     private var contactoEnEdicion: ContactoEmergencia? = null
+    private var dialogoFormulario: Dialog? = null
+    private var textoErrorDialogo: TextView? = null
 
     private val selectorContactoAgenda = registerForActivityResult(
-        ActivityResultContracts.PickContact()
-    ) { uri -> uri?.let { volcarContactoDeAgenda(it) } }
+        ActivityResultContracts.StartActivityForResult()
+    ) { resultado ->
+        if (resultado.resultCode == Activity.RESULT_OK) {
+            resultado.data?.data?.let { volcarContactoDeAgenda(it) }
+                ?: mostrarErrorAgenda(R.string.agenda_no_leida)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_contactos_emergencia)
         initUi()
         quickEscape.restaurarEstado(savedInstanceState)
+        if (!quickEscape.estaVisible() && savedInstanceState != null && savedInstanceState.getBoolean("formularioContactoAbierto")) {
+            val id = savedInstanceState.getString("contactoEdicion")
+            val contacto = contactoRepository.obtenerTodos().firstOrNull { it.id == id }
+            abrirFormulario(contacto)
+            campoNombreDialogo?.setText(savedInstanceState.getString("contactoNombre").orEmpty())
+            campoTelefonoDialogo?.setText(savedInstanceState.getString("contactoTelefono").orEmpty())
+        } else if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_ELEGIR_AGENDA, false)) {
+            abrirFormulario(null)
+            window.decorView.post { if (!isFinishing && dialogoFormulario?.isShowing == true) lanzarSelectorAgenda() }
+        }
     }
 
     private fun initUi() {
@@ -104,8 +123,10 @@ class ContactosEmergenciaActivity : AppCompatActivity() {
     }
 
     private fun abrirFormulario(contactoExistente: ContactoEmergencia?) {
+        if (dialogoFormulario?.isShowing == true) return
         contactoEnEdicion = contactoExistente
         val dialogo = Dialog(this, R.style.TemaDialogoInferior)
+        dialogoFormulario = dialogo
         val vista = LayoutInflater.from(this).inflate(R.layout.dialogo_formulario_contacto, null)
         dialogo.setContentView(vista)
         dialogo.window?.setBackgroundDrawableResource(android.R.color.transparent)
@@ -121,6 +142,7 @@ class ContactosEmergenciaActivity : AppCompatActivity() {
         campoNombreDialogo = vista.findViewById(R.id.campoNombreContacto)
         campoTelefonoDialogo = vista.findViewById(R.id.campoTelefonoContacto)
         val textoError = vista.findViewById<TextView>(R.id.textoErrorFormulario)
+        textoErrorDialogo = textoError
         val botonAgenda = vista.findViewById<Button>(R.id.botonElegirAgenda)
         val botonGuardar = vista.findViewById<Button>(R.id.botonGuardarContacto)
 
@@ -129,10 +151,21 @@ class ContactosEmergenciaActivity : AppCompatActivity() {
         campoTelefonoDialogo?.setText(contactoExistente?.telefono.orEmpty())
 
         botonCerrar.setOnClickListener { dialogo.dismiss() }
-        botonAgenda.setOnClickListener { selectorContactoAgenda.launch(null) }
+        botonAgenda.setOnClickListener { lanzarSelectorAgenda() }
         botonGuardar.setOnClickListener {
-            guardarDesdeFormulario(contactoExistente, textoError)
-                .let { exitoso -> if (exitoso) dialogo.dismiss() }
+            if (guardarDesdeFormulario(contactoExistente, textoError)) {
+                dialogo.dismiss()
+                if (intent.getBooleanExtra(EXTRA_ELEGIR_AGENDA, false)) finish()
+            }
+        }
+        dialogo.setOnDismissListener {
+            if (dialogoFormulario === dialogo) {
+                dialogoFormulario = null
+                campoNombreDialogo = null
+                campoTelefonoDialogo = null
+                textoErrorDialogo = null
+                contactoEnEdicion = null
+            }
         }
         dialogo.show()
     }
@@ -144,9 +177,9 @@ class ContactosEmergenciaActivity : AppCompatActivity() {
             if (contactoExistente == null) {
                 contactoRepository.agregar(ContactoEmergencia(nombre, telefono))
             } else {
-                contactoExistente.nombre = nombre
-                contactoExistente.telefono = telefono
-                contactoRepository.actualizar(contactoExistente)
+                contactoRepository.actualizar(ContactoEmergencia(
+                    contactoExistente.id, nombre, telefono, contactoExistente.esFavorito
+                ))
             }
             actualizarLista()
             true
@@ -157,33 +190,70 @@ class ContactosEmergenciaActivity : AppCompatActivity() {
         }
     }
 
-    private fun volcarContactoDeAgenda(uriContacto: Uri) {
-        val proyeccion = arrayOf(ContactsContract.Contacts._ID, ContactsContract.Contacts.DISPLAY_NAME)
-        contentResolver.query(uriContacto, proyeccion, null, null, null)?.use { cursor: Cursor ->
-            if (!cursor.moveToFirst()) return
-            val id = cursor.getString(cursor.getColumnIndexOrThrow(ContactsContract.Contacts._ID))
-            val nombre = cursor.getString(cursor.getColumnIndexOrThrow(ContactsContract.Contacts.DISPLAY_NAME))
-            val telefono = obtenerTelefonoDeContacto(id)
-            campoNombreDialogo?.setText(nombre)
-            if (telefono != null) campoTelefonoDialogo?.setText(telefono)
+    private fun lanzarSelectorAgenda() {
+        try {
+            // Solicita un número concreto; Android concede acceso temporal a esa fila,
+            // sin pedir permiso para leer todos los contactos del dispositivo.
+            selectorContactoAgenda.launch(Intent(Intent.ACTION_PICK).apply {
+                type = ContactsContract.CommonDataKinds.Phone.CONTENT_TYPE
+            })
+        } catch (_: ActivityNotFoundException) {
+            mostrarErrorAgenda(R.string.agenda_no_disponible)
+        } catch (_: SecurityException) {
+            mostrarErrorAgenda(R.string.agenda_no_leida)
         }
     }
 
-    private fun obtenerTelefonoDeContacto(idContacto: String): String? {
-        val proyeccion = arrayOf(ContactsContract.CommonDataKinds.Phone.NUMBER)
-        val seleccion = "${ContactsContract.CommonDataKinds.Phone.CONTACT_ID} = ?"
-        contentResolver.query(
-            ContactsContract.CommonDataKinds.Phone.CONTENT_URI, proyeccion, seleccion, arrayOf(idContacto), null
-        )?.use { cursor ->
-            if (cursor.moveToFirst()) {
-                return cursor.getString(cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.NUMBER))
+    private fun volcarContactoDeAgenda(uriContacto: Uri) {
+        if (dialogoFormulario?.isShowing != true || quickEscape.estaVisible()) return
+        val proyeccion = arrayOf(
+            ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME,
+            ContactsContract.CommonDataKinds.Phone.NUMBER
+        )
+        try {
+            val seleccionado = contentResolver.query(uriContacto, proyeccion, null, null, null)?.use { cursor ->
+                if (cursor.moveToFirst()) {
+                    val nombre = cursor.getString(cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME)).orEmpty()
+                    val telefono = cursor.getString(cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.NUMBER)).orEmpty()
+                    nombre to ContactoEmergencia.normalizarTelefono(telefono)
+                } else null
             }
+            if (seleccionado == null) {
+                mostrarErrorAgenda(R.string.agenda_no_leida)
+                return
+            }
+            val (nombre, telefono) = seleccionado
+            if (!telefono.matches(Regex("^\\+?[0-9]{7,15}$"))) {
+                mostrarErrorAgenda(R.string.agenda_numero_invalido)
+                return
+            }
+            campoNombreDialogo?.setText(nombre.take(ContactoEmergencia.LARGO_MAXIMO_NOMBRE))
+            campoTelefonoDialogo?.setText(telefono)
+            textoErrorDialogo?.visibility = View.GONE
+        } catch (_: SecurityException) {
+            mostrarErrorAgenda(R.string.agenda_no_leida)
+        } catch (_: IllegalArgumentException) {
+            mostrarErrorAgenda(R.string.agenda_no_leida)
         }
-        return null
+    }
+
+    private fun mostrarErrorAgenda(idMensaje: Int) {
+        textoErrorDialogo?.let {
+            it.setText(idMensaje)
+            it.visibility = View.VISIBLE
+        } ?: run {
+            if (!quickEscape.estaVisible()) Toast.makeText(this, idMensaje, Toast.LENGTH_LONG).show()
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         quickEscape.guardarEstado(outState)
+        if (dialogoFormulario?.isShowing == true && !quickEscape.estaVisible()) {
+            outState.putBoolean("formularioContactoAbierto", true)
+            outState.putString("contactoEdicion", contactoEnEdicion?.id)
+            outState.putString("contactoNombre", campoNombreDialogo?.text?.toString())
+            outState.putString("contactoTelefono", campoTelefonoDialogo?.text?.toString())
+        }
         super.onSaveInstanceState(outState)
     }
 
@@ -191,4 +261,9 @@ class ContactosEmergenciaActivity : AppCompatActivity() {
     override fun onBackPressed() {
         if (!quickEscape.volverSiEstaVisible()) super.onBackPressed()
     }
+
+    companion object {
+        const val EXTRA_ELEGIR_AGENDA = "elegirAgendaDirectamente"
+    }
 }
+

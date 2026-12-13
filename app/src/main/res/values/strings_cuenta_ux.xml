@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cuenta_clave_hint">Contraseña</string>
+    <string name="cuenta_confirmar_hint">Confirmar contraseña</string>
+    <string name="cuenta_clave_longitud">Usa entre 10 y 128 caracteres.</string>
+    <string name="cuenta_mostrar_clave">Mostrar contraseña</string>
+    <string name="cuenta_ocultar_clave">Ocultar contraseña</string>
+    <string name="cuenta_procesando">Procesando…</string>
+    <string name="cuenta_continuar">Continuar</string>
+    <string name="agenda_no_disponible">No hay una agenda disponible. Puedes escribir el contacto manualmente.</string>
+    <string name="agenda_no_leida">No se pudo leer el número seleccionado. Vuelve a elegirlo o escríbelo manualmente.</string>
+    <string name="agenda_numero_invalido">El número seleccionado no es válido. Revísalo o escribe otro número.</string>
+</resources>

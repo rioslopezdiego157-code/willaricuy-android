@@ -55,6 +55,10 @@ class ConfiguracionInicialActivity : AppCompatActivity() {
         findViewById<View>(R.id.inicialGestionarContactos).setOnClickListener {
             if (!ocupado) startActivity(Intent(this, ContactosEmergenciaActivity::class.java))
         }
+        findViewById<View>(R.id.inicialElegirAgenda).setOnClickListener {
+            if (!ocupado) startActivity(Intent(this, ContactosEmergenciaActivity::class.java)
+                .putExtra(ContactosEmergenciaActivity.EXTRA_ELEGIR_AGENDA, true))
+        }
         findViewById<View>(R.id.inicialRespaldar).setOnClickListener { confirmarRespaldo() }
         findViewById<View>(R.id.inicialRecuperar).setOnClickListener { confirmarRecuperacion() }
         findViewById<View>(R.id.inicialContinuarContactos).setOnClickListener { irA(PRIVACIDAD) }
@@ -120,6 +124,7 @@ class ConfiguracionInicialActivity : AppCompatActivity() {
         findViewById<View>(R.id.inicialRespaldar).isEnabled = autorizado && cantidad > 0 && !ocupado
         findViewById<View>(R.id.inicialRecuperar).isEnabled = autorizado && !ocupado
         findViewById<View>(R.id.inicialGestionarContactos).isEnabled = !ocupado
+        findViewById<View>(R.id.inicialElegirAgenda).isEnabled = !ocupado
         findViewById<Button>(R.id.inicialContinuarContactos).apply {
             isEnabled = !ocupado
             setText(if (cantidad > 0) R.string.inicial_continuar else R.string.inicial_omitir_contactos)
@@ -204,3 +209,4 @@ class ConfiguracionInicialActivity : AppCompatActivity() {
             contexto.getSharedPreferences(ARCHIVO, Context.MODE_PRIVATE).getBoolean("completado", false)
     }
 }
+
